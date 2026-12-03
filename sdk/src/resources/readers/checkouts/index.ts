@@ -16,8 +16,6 @@ export type {
   CreateReaderCheckoutResponse,
   GetReaderCheckoutResponse,
 } from "../../../types";
-export type CreateReaderTerminateParams = Record<string, unknown>;
-
 /**
  * API resource for the ReaderCheckouts endpoints.
  *
@@ -88,12 +86,10 @@ export class ReaderCheckouts extends APIResource {
   terminate(
     merchantCode: string,
     readerId: string,
-    body?: CreateReaderTerminateParams,
     options?: RequestOptions,
   ): Promise<void> {
     return this._client.post<void>({
       path: `/v0.1/merchants/${merchantCode}/readers/${readerId}/terminate`,
-      body,
       ...options,
     });
   }
@@ -101,12 +97,10 @@ export class ReaderCheckouts extends APIResource {
   terminateWithResponse(
     merchantCode: string,
     readerId: string,
-    body?: CreateReaderTerminateParams,
     options?: RequestOptions,
   ): Promise<WithResponse<void>> {
     return this._client.postWithResponse<void>({
       path: `/v0.1/merchants/${merchantCode}/readers/${readerId}/terminate`,
-      body,
       ...options,
     });
   }

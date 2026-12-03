@@ -40,7 +40,7 @@ export type GetReaderCheckoutResponse = {
     /**
      * Type of the payment. Required for some countries
      */
-    payment_type: "card" | "pix";
+    payment_type: "card";
     /**
      * Reader firmware version
      */
