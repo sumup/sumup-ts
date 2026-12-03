@@ -45,6 +45,9 @@ export type ListSalesV10QueryParams = {
  * List sales to retrieve full `Sale` objects, or search by date, payment status, and sales channel
  * to retrieve summaries. Use a summary's `id` to get the full sale.
  *
+ * For integration patterns, authentication, sync, and how the Sales API relates to other SumUp APIs, see the
+ * [Sales API integrator guide](https://developer.sumup.com/tools/sales-api-guide/).
+ *
  * Amounts are expressed in minor units according to each sale's `currency.scale`.
  *
  * Current limitation: In most countries, sales created via the Invoices product are only included when

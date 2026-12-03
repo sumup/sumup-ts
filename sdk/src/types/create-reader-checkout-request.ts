@@ -81,16 +81,6 @@ export type CreateReaderCheckoutRequest = {
    */
   installments?: number | null;
   /**
-   * The payment method type for the transaction. Defaults to `card`.
-   *
-   * Use `pix` to initiate a Pix QR-code payment flow on the device.
-   * Pix is only supported for Brazilian merchants; other merchants will receive a 422 error.
-   *
-   *
-   * Default: "card"
-   */
-  payment_type?: "card" | "pix";
-  /**
    * Webhook URL to which the payment result will be sent.
    * It must be a HTTPS url.
    *
