@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.2.6](https://github.com/sumup/sumup-ts/compare/v0.2.5...v0.2.6) (2026-12-09)
+
+
+### Features
+
+* export SDK resource modules ([#565](https://github.com/sumup/sumup-ts/issues/565)) ([025870f](https://github.com/sumup/sumup-ts/commit/025870f8b333e3e1085ab1c926146e5b2be7ef26))
+
+
+### Chores
+
+* **deps-dev:** bump @biomejs/biome from 2.6.6 to 2.6.8 in /sdk ([#563](https://github.com/sumup/sumup-ts/issues/563)) ([98f0e94](https://github.com/sumup/sumup-ts/commit/98f0e94d1496fe2db00dad72ebedda0a9307c44e))
+* **deps-dev:** bump @biomejs/biome from 2.6.8 to 2.6.9 in /sdk ([#576](https://github.com/sumup/sumup-ts/issues/576)) ([ea2b8b6](https://github.com/sumup/sumup-ts/commit/ea2b8b66b2ea7a7131bc40b5089ab3747b3581f7))
+* **deps-dev:** bump @types/node from 26.6.6 to 26.6.11 in /sdk ([#575](https://github.com/sumup/sumup-ts/issues/575)) ([09fae22](https://github.com/sumup/sumup-ts/commit/09fae223b25de6d35af62f6b61a69b4f750d0c49))
+* **deps-dev:** bump cross-spawn from 7.0.6 to 7.1.2 in /sdk ([#579](https://github.com/sumup/sumup-ts/issues/579)) ([52b7daf](https://github.com/sumup/sumup-ts/commit/52b7dafe3dabd3b219f6e247c0a52d0255e95f6b))
+* **deps-dev:** bump playwright from 1.65.0 to 1.65.1 in /sdk ([#561](https://github.com/sumup/sumup-ts/issues/561)) ([c5eff4f](https://github.com/sumup/sumup-ts/commit/c5eff4fd880794340e7f37f6713c648c8797e302))
+* **deps-dev:** bump the rslib group in /sdk with 2 updates ([#560](https://github.com/sumup/sumup-ts/issues/560)) ([4ae96fc](https://github.com/sumup/sumup-ts/commit/4ae96fc51b4e8204ed30ef5c987d7808791f082b))
+* **deps-dev:** bump the rslib group in /sdk with 2 updates ([#574](https://github.com/sumup/sumup-ts/issues/574)) ([cadc7dc](https://github.com/sumup/sumup-ts/commit/cadc7dc6789df56b05c3b3e0685bdd5ecfda8348))
+* synced file(s) with sumup/apis ([#556](https://github.com/sumup/sumup-ts/issues/556)) ([a272008](https://github.com/sumup/sumup-ts/commit/a272008218e26d38798c094b20e567b511f95efa))
+* synced file(s) with sumup/apis ([#566](https://github.com/sumup/sumup-ts/issues/566)) ([b224d62](https://github.com/sumup/sumup-ts/commit/b224d62bcf81e60cca60b777027610a7a3dd71a0))
+* synced file(s) with sumup/apis ([#571](https://github.com/sumup/sumup-ts/issues/571)) ([4d8a919](https://github.com/sumup/sumup-ts/commit/4d8a91975da15fcc5dd9f3e35928dfc2387802be))
+* synced file(s) with sumup/apis ([#572](https://github.com/sumup/sumup-ts/issues/572)) ([a249810](https://github.com/sumup/sumup-ts/commit/a249810834ee91048a99f9211ed154028b976ce1))
+* synced file(s) with sumup/apis ([#578](https://github.com/sumup/sumup-ts/issues/578)) ([143f2d4](https://github.com/sumup/sumup-ts/commit/143f2d411e56466ec331e72f897874f51a252adb))
+* synced file(s) with sumup/apis ([#580](https://github.com/sumup/sumup-ts/issues/580)) ([0c3216d](https://github.com/sumup/sumup-ts/commit/0c3216d49ad4941fdaad750ee3a0e44ba2e20d86))
+
 ## [0.2.5](https://github.com/sumup/sumup-ts/compare/v0.2.4...v0.2.5) (2026-11-17)
 
 
