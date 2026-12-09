@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.7](https://github.com/sumup/sumup-ts/compare/v0.2.6...v0.2.7) (2026-12-09)
+
+
+### Bug Fixes
+
+* publishing ([88b42b9](https://github.com/sumup/sumup-ts/commit/88b42b939b4c691b24d9244cadace37a2a99a709))
+
 ## [0.2.6](https://github.com/sumup/sumup-ts/compare/v0.2.5...v0.2.6) (2026-12-09)
 
 
