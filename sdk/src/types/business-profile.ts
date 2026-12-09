@@ -31,8 +31,6 @@ export type BusinessProfile = {
   /**
    * The business's publicly available website.
    *
-   * Format: uri
-   *
    * Min length: 1
    *
    * Max length: 255
