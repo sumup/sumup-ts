@@ -74,14 +74,15 @@ export SUMUP_MERCHANT_CODE="MC123456789"
 const { SumUp } = require("@sumup/sdk");
 
 const client = new SumUp({
-  apiKey: 'sup_sk_MvxmLOl0...'
+  apiKey: "sup_sk_MvxmLOl0...",
 });
 
 const merchantCode = process.env.SUMUP_MERCHANT_CODE;
 
-client.merchants.get(merchantCode)
-  .then(merchant => console.info(merchant))
-  .catch(error => console.error(error));
+client.merchants
+  .get(merchantCode)
+  .then((merchant) => console.info(merchant))
+  .catch((error) => console.error(error));
 ```
 
 Or using ES modules and async/await:
@@ -90,7 +91,7 @@ Or using ES modules and async/await:
 import SumUp from "@sumup/sdk";
 
 const client = new SumUp({
-  apiKey: 'sup_sk_MvxmLOl0...',
+  apiKey: "sup_sk_MvxmLOl0...",
 });
 
 const merchantCode = process.env.SUMUP_MERCHANT_CODE!;
@@ -127,10 +128,10 @@ console.info(response.status, data);
 Catch an API error to read its status and details. Problem responses provide typed fields:
 
 ```typescript
-import { APIError } from '@sumup/sdk';
+import { APIError } from "@sumup/sdk";
 
 try {
-  await client.checkouts.get('your-checkout-id');
+  await client.checkouts.get("your-checkout-id");
 } catch (error) {
   if (error instanceof APIError) {
     console.log(error.status, error.problem?.type, error.problem?.detail);
@@ -154,10 +155,10 @@ const client = new SumUp({ apiKey: process.env.SUMUP_API_KEY });
 const secret = process.env.SUMUP_EVENT_SECRET;
 if (!secret) throw new Error("SUMUP_EVENT_SECRET is required");
 
-const events = client.eventsHandler(secret, event => {
+const events = client.eventsHandler(secret, (event) => {
   console.info("Unhandled event", event.id, event.type);
 });
-events.on("members.updated", async event => {
+events.on("members.updated", async (event) => {
   const member = await event.fetchObject();
   console.info("Member updated", member.id);
 });

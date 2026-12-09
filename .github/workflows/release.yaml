@@ -10,15 +10,17 @@ defaults:
     working-directory: ./sdk
 
 permissions:
-  id-token: write # Needed for provenance
-  packages: write # Needed to publish package to GitHub package registry
-  contents: read # Needed for publishing to JSR
+  contents: read
 
 jobs:
   publish:
-    name: Publish
-    if: '!github.event.prerelease'
+    name: Publish to npm and GitHub Packages
+    if: "!github.event.prerelease"
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Needed for provenance
+      packages: write # Needed to publish to GitHub Packages
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -29,7 +31,7 @@ jobs:
           node-version-file: ./sdk/package.json
           cache: npm
           cache-dependency-path: ./sdk/package-lock.json
-          registry-url: 'https://registry.npmjs.org'
+          registry-url: "https://registry.npmjs.org"
 
       - name: Install dependencies
         run: npm ci
@@ -46,18 +48,58 @@ jobs:
           node-version-file: ./sdk/package.json
           cache: npm
           cache-dependency-path: ./sdk/package-lock.json
-          registry-url: 'https://npm.pkg.github.com'
-          scope: '@sumup'
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@sumup"
 
       - name: Publish to GitHub Packages
         env:
           NODE_AUTH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
         run: npm publish --provenance --access public
 
+  publish-jsr:
+    name: Publish to JSR
+    if: "!github.event.prerelease"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Needed for JSR trusted publishing
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: ./sdk/package.json
+
       - name: Publish to JSR
         run: npx jsr publish
 
-      - name: Publish to ant.land
+  publish-antland:
+    name: Publish to ants.land
+    if: "!github.event.prerelease"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # The npm package requests provenance
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: ./sdk/package.json
+          cache: npm
+          cache-dependency-path: ./sdk/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Publish to ants.land
         env:
           ANT_TOKEN: "${{ secrets.ANT_TOKEN }}"
         run: |

@@ -9,7 +9,7 @@
     "enabled": true,
     "formatWithErrors": false,
     "indentStyle": "space",
-    "includes": ["**", "!openapi.json"]
+    "includes": ["**", "!openapi.json", "!CHANGELOG.md"]
   },
   "linter": {
     "enabled": true,
