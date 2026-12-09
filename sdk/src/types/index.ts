@@ -27,6 +27,7 @@ export type { CreateReaderCheckoutResponse } from "./create-reader-checkout-resp
 export type { CreateReaderCheckoutUnprocessableEntity } from "./create-reader-checkout-unprocessable-entity";
 export type { CreateReaderTerminateError } from "./create-reader-terminate-error";
 export type { CreateReaderTerminateUnprocessableEntity } from "./create-reader-terminate-unprocessable-entity";
+export type { CredentialsOnFile } from "./credentials-on-file";
 export type { Currency } from "./currency";
 export type { Customer } from "./customer";
 export type { CustomerValidationError } from "./customer-validation-error";

@@ -7811,12 +7811,43 @@
             "description": "Customer identifier associated with the saved payment instrument. Required when `token` is provided.",
             "example": "MEDKHDTI"
           },
+          "credentials_on_file": {
+            "$ref": "#/components/schemas/CredentialsOnFile"
+          },
           "personal_details": {
             "$ref": "#/components/schemas/PersonalDetails"
           }
         },
         "required": [
           "payment_type"
+        ]
+      },
+      "CredentialsOnFile": {
+        "title": "Credentials On File",
+        "type": "object",
+        "description": "Describes how a saved card is charged. Use it together with `token` and `customer_id`. If omitted, the payment is processed as merchant-initiated with `unscheduled` usage.",
+        "properties": {
+          "initiator": {
+            "type": "string",
+            "description": "Who initiates the payment. Use `customer` when the customer is present and starts the payment, for example by paying with a saved card at checkout. The payment then goes through 3D Secure and can return a `next_step` challenge. Use `merchant` when you charge the saved card without the customer taking part, for example for a subscription.",
+            "enum": [
+              "customer",
+              "merchant"
+            ],
+            "example": "customer"
+          },
+          "usage": {
+            "type": "string",
+            "description": "Type of the stored-card payment. Use `recurring` for payments in a series on a fixed schedule, and `unscheduled` for payments at irregular times. Defaults to `unscheduled`.",
+            "enum": [
+              "recurring",
+              "unscheduled"
+            ],
+            "example": "unscheduled"
+          }
+        },
+        "required": [
+          "initiator"
         ]
       },
       "CheckoutSuccess": {
