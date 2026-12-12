@@ -66,13 +66,9 @@
       ]
     },
     {
-      "name": "Readers",
-      "description": "A reader represents a device that accepts payments. You can use the SumUp Solo to accept in-person payments.",
-      "x-core-objects": [
-        {
-          "$ref": "#/components/schemas/Reader"
-        }
-      ]
+      "description": "Create, retrieve, and terminate payments on a card reader.",
+      "name": "ReaderCheckouts",
+      "x-displayName": "Checkouts"
     },
     {
       "name": "Members",
@@ -114,6 +110,15 @@
       ]
     },
     {
+      "name": "Readers",
+      "description": "A reader represents a device that accepts payments. You can use the SumUp Solo to accept in-person payments.",
+      "x-core-objects": [
+        {
+          "$ref": "#/components/schemas/Reader"
+        }
+      ]
+    },
+    {
       "name": "Sales",
       "description": "Read a merchant's fully-paid, closed sales, including item lines, taxes, discounts, and payments.\n\nList sales to retrieve full `Sale` objects, or search by date, payment status, and sales channel\nto retrieve summaries. Use a summary's `id` to get the full sale.\n\nFor integration patterns, authentication, sync, and how the Sales API relates to other SumUp APIs, see the\n[Sales API integrator guide](https://developer.sumup.com/tools/sales-api-guide/).\n\nAmounts are expressed in minor units according to each sale's `currency.scale`.\n\nCurrent limitation: In most countries, sales created via the Invoices product are only included when\nthe transaction happened through SumUp payments. This means invoices paid via cash or bank transfer\nwon’t be listed. Sales made in the UK are an exception to this limitation; all sales will be shown there.",
       "x-core-objects": [
@@ -122,11 +127,6 @@
         }
       ],
       "x-displayName": "Sales"
-    },
-    {
-      "description": "Create, retrieve, and terminate payments on a card reader.",
-      "name": "ReaderCheckouts",
-      "x-displayName": "Checkouts"
     },
     {
       "description": "Retrieve and update card reader settings.",
@@ -3476,7 +3476,7 @@
         },
         "summary": "Create a Go Reader Payment",
         "tags": [
-          "Readers"
+          "ReaderCheckouts"
         ],
         "x-scopes": [
           "payments",
@@ -3486,8 +3486,7 @@
           "readers_checkout_create"
         ],
         "x-codegen": {
-          "method_name": "create_go_checkout",
-          "ignore": true
+          "method_name": "create_on_go"
         },
         "parameters": [
           {
@@ -10444,7 +10443,7 @@
             ]
           },
           "address": {
-            "$ref": "#/components/schemas/MerchantsAddress"
+            "$ref": "#/components/schemas/Address"
           },
           "branding": {
             "$ref": "#/components/schemas/Branding"
@@ -10532,7 +10531,7 @@
             ]
           },
           "address": {
-            "$ref": "#/components/schemas/MerchantsAddress",
+            "$ref": "#/components/schemas/Address",
             "description": "Physical address of the Location."
           },
           "created_at": {
@@ -10583,7 +10582,7 @@
           }
         ]
       },
-      "MerchantsAddress": {
+      "Address": {
         "externalDocs": {
           "description": "Address documentation",
           "url": "https://developer.sumup.com/tools/glossary/merchant#addresses"
@@ -10987,41 +10986,12 @@
           }
         }
       },
-      "MerchantsPersonalIdentifiers": {
+      "PersonalIdentifiers": {
         "type": "array",
         "description": "A list of country-specific personal identifiers.\n",
         "maxItems": 5,
         "items": {
-          "type": "object",
-          "required": [
-            "ref",
-            "value"
-          ],
-          "properties": {
-            "ref": {
-              "type": "string",
-              "pattern": "^[a-z]{2}\\.[a-z_]+$",
-              "description": "The unique reference for the personal identifier type as defined in the country SDK.\n",
-              "examples": [
-                "br.cpf"
-              ]
-            },
-            "value": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 30,
-              "description": "The value of the personal identifier.\n",
-              "examples": [
-                "847.060.136-90"
-              ]
-            }
-          },
-          "examples": [
-            {
-              "ref": "br.cpf",
-              "value": "847.060.136-90"
-            }
-          ]
+          "$ref": "#/components/schemas/PersonalIdentifier"
         }
       },
       "BasePerson": {
@@ -11103,10 +11073,10 @@
             "$ref": "#/components/schemas/Ownership"
           },
           "address": {
-            "$ref": "#/components/schemas/MerchantsAddress"
+            "$ref": "#/components/schemas/Address"
           },
           "identifiers": {
-            "$ref": "#/components/schemas/MerchantsPersonalIdentifiers"
+            "$ref": "#/components/schemas/PersonalIdentifiers"
           },
           "citizenship": {
             "description": "The Alpha-2 ISO code of the country where the Person is a citizen.\n",
@@ -11190,6 +11160,38 @@
           }
         }
       },
+      "PersonalIdentifier": {
+        "type": "object",
+        "required": [
+          "ref",
+          "value"
+        ],
+        "properties": {
+          "ref": {
+            "type": "string",
+            "pattern": "^[a-z]{2}\\.[a-z_]+$",
+            "description": "The unique reference for the personal identifier type as defined in the country SDK.\n",
+            "examples": [
+              "br.cpf"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30,
+            "description": "The value of the personal identifier.\n",
+            "examples": [
+              "847.060.136-90"
+            ]
+          }
+        },
+        "examples": [
+          {
+            "ref": "br.cpf",
+            "value": "847.060.136-90"
+          }
+        ]
+      },
       "Company": {
         "externalDocs": {
           "description": "Company documentation",
@@ -11234,11 +11236,11 @@
             ]
           },
           "address": {
-            "$ref": "#/components/schemas/MerchantsAddress",
+            "$ref": "#/components/schemas/Address",
             "description": "The company's primary address."
           },
           "trading_address": {
-            "$ref": "#/components/schemas/MerchantsAddress",
+            "$ref": "#/components/schemas/Address",
             "description": "A trading address is where your suppliers, banks or customers send you correspondence to. Trading address can be different to the company's registered address (`address`).\n"
           },
           "identifiers": {
