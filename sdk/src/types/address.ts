@@ -8,7 +8,7 @@
  *
  * Address documentation: https://developer.sumup.com/tools/glossary/merchant#addresses
  */
-export type MerchantsAddress = {
+export type Address = {
   /**
    * Min items: 1
    *
