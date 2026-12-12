@@ -9,12 +9,16 @@ import type {
   CreateReaderCheckoutRequest,
   CreateReaderCheckoutResponse,
   GetReaderCheckoutResponse,
+  ReaderPaymentRequestParams,
+  ReaderPaymentResponse,
 } from "../../../types";
 
 export type {
   CreateReaderCheckoutRequest,
   CreateReaderCheckoutResponse,
   GetReaderCheckoutResponse,
+  ReaderPaymentRequestParams,
+  ReaderPaymentResponse,
 } from "../../../types";
 /**
  * API resource for the ReaderCheckouts endpoints.
@@ -22,6 +26,37 @@ export type {
  * Create, retrieve, and terminate payments on a card reader.
  */
 export class ReaderCheckouts extends APIResource {
+  /**
+   * Initiates a payment on the SumUp Go terminal identified by the reader ID.
+   *
+   * Use `client_transaction_id` as an idempotency key: retrying the request with the same value returns the result of the original payment instead of creating a duplicate.
+   */
+  createOnGo(
+    merchantCode: string,
+    readerId: string,
+    body: ReaderPaymentRequestParams,
+    options?: RequestOptions,
+  ): Promise<ReaderPaymentResponse> {
+    return this._client.post<ReaderPaymentResponse>({
+      path: `/v0/merchants/${merchantCode}/readers/${readerId}/go-checkout`,
+      body,
+      ...options,
+    });
+  }
+
+  createOnGoWithResponse(
+    merchantCode: string,
+    readerId: string,
+    body: ReaderPaymentRequestParams,
+    options?: RequestOptions,
+  ): Promise<WithResponse<ReaderPaymentResponse>> {
+    return this._client.postWithResponse<ReaderPaymentResponse>({
+      path: `/v0/merchants/${merchantCode}/readers/${readerId}/go-checkout`,
+      body,
+      ...options,
+    });
+  }
+
   /**
    * Creates a Checkout for a Reader.
    *
