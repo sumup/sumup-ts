@@ -20,7 +20,7 @@ export type CreateMerchantRoleParams = {
    *
    * Min items: 1
    *
-   * Max items: 100
+   * Max items: 256
    */
   permissions: string[];
   metadata?: Metadata;
@@ -40,7 +40,7 @@ export type UpdateMerchantRoleParams = {
    *
    * Min items: 1
    *
-   * Max items: 100
+   * Max items: 256
    */
   permissions?: string[];
   /**

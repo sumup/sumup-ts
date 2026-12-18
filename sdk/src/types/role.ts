@@ -23,7 +23,7 @@ export type Role = {
   /**
    * List of permission granted by this role.
    *
-   * Max items: 100
+   * Max items: 256
    */
   permissions: string[];
   /**
