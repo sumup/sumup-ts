@@ -136,6 +136,7 @@ export type { TransactionBase } from "./transaction-base";
 export type { TransactionCheckoutInfo } from "./transaction-checkout-info";
 export type { TransactionEvent } from "./transaction-event";
 export type { TransactionEventDetails } from "./transaction-event-details";
+export type { TransactionEventDetailsStatus } from "./transaction-event-details-status";
 export type { TransactionEventStatus } from "./transaction-event-status";
 export type { TransactionEventType } from "./transaction-event-type";
 export type { TransactionFull } from "./transaction-full";
