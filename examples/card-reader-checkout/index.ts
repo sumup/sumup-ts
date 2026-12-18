@@ -21,16 +21,22 @@ async function main() {
 
   const reader = readers[0];
 
-  const checkout = client.readers.createCheckout(merchantCode, reader.id, {
-    total_amount: {
-      // Must match the currency of your merchant account
-      currency: "EUR",
-      minor_unit: 100,
-      value: 500,
+  const checkout = await client.readers.checkouts.create(
+    merchantCode,
+    reader.id,
+    {
+      total_amount: {
+        // Must match the currency of your merchant account
+        currency: "EUR",
+        value: 500,
+      },
     },
-  });
+  );
 
   console.info({ checkout });
 }
 
-main();
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
