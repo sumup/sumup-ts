@@ -6,7 +6,8 @@
   "license": "Apache-2.0",
   "scripts": {
     "lint": "biome check",
-    "lint:fix": "biome check --write"
+    "lint:fix": "biome check --write",
+    "check": "tsc --noEmit"
   },
   "dependencies": {
     "@sumup/sdk": "file:../../sdk",

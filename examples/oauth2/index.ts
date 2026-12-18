@@ -1,6 +1,6 @@
 // OAuth 2.0 Authorization Code flow with SumUp
 //
-// This example walks your through the steps necessary to implement
+// This example walks you through the steps necessary to implement
 // OAuth 2.0 (<https://oauth.net/>) in case you are building a software
 // for other people to use.
 //
@@ -22,14 +22,16 @@ import express, {
   type Response,
 } from "express";
 import {
+  AuthorizationResponseError,
   type AuthorizationServer,
   authorizationCodeGrantRequest,
   type Client,
+  ClientSecretBasic,
   calculatePKCECodeChallenge,
   generateRandomCodeVerifier,
   generateRandomState,
-  isOAuth2Error,
-  processAuthorizationCodeOAuth2Response,
+  processAuthorizationCodeResponse,
+  ResponseBodyError,
   validateAuthResponse,
 } from "oauth4webapi";
 
@@ -39,20 +41,21 @@ const SCOPES = "email profile";
 
 const clientId = process.env.CLIENT_ID;
 const clientSecret = process.env.CLIENT_SECRET;
-const redirectUri = process.env.REDIRECT_URI || "http://localhost:8080";
+const port = Number(process.env.PORT ?? 8080);
+const redirectUri =
+  process.env.REDIRECT_URI || `http://localhost:${port}/callback`;
 
-if (!clientId || !clientSecret || !redirectUri) {
+if (!clientId || !clientSecret) {
   throw new Error(
-    "Missing CLIENT_ID, CLIENT_SECRET or REDIRECT_URI environment variables. " +
+    "Missing CLIENT_ID or CLIENT_SECRET environment variable. " +
       "Please configure them before starting the example.",
   );
 }
 
 const oauthClient: Client = {
   client_id: clientId,
-  client_secret: clientSecret,
-  token_endpoint_auth_method: "client_secret_basic",
 };
+const clientAuth = ClientSecretBasic(clientSecret);
 
 const AUTHORIZATION_ENDPOINT = "https://api.sumup.com/authorize";
 const TOKEN_ENDPOINT = "https://api.sumup.com/token";
@@ -63,7 +66,6 @@ const authorizationServer: AuthorizationServer = {
   token_endpoint: TOKEN_ENDPOINT,
 };
 
-const port = Number(process.env.PORT ?? 8080);
 const cookieOptions: CookieOptions = {
   httpOnly: true,
   sameSite: "lax",
@@ -86,6 +88,13 @@ app.get("/callback", async (req, res, next) => {
   try {
     await handleCallback(req, res);
   } catch (error) {
+    if (
+      error instanceof AuthorizationResponseError ||
+      error instanceof ResponseBodyError
+    ) {
+      res.status(400).send("OAuth authorization or token exchange failed");
+      return;
+    }
     next(error);
   }
 });
@@ -140,40 +149,20 @@ async function handleCallback(req: Request, res: Response) {
     expectedState,
   );
 
-  if (isOAuth2Error(params)) {
-    res
-      .status(400)
-      .send(`OAuth error: ${params.error_description ?? params.error}`);
-    return;
-  }
-
   const response = await authorizationCodeGrantRequest(
     authorizationServer,
     oauthClient,
+    clientAuth,
     params,
     redirectUri,
     codeVerifier,
   );
 
-  const tokenSet = await processAuthorizationCodeOAuth2Response(
+  const tokenSet = await processAuthorizationCodeResponse(
     authorizationServer,
     oauthClient,
     response,
   );
-
-  if (isOAuth2Error(tokenSet)) {
-    res
-      .status(400)
-      .send(
-        `Token exchange failed: ${tokenSet.error_description ?? tokenSet.error}`,
-      );
-    return;
-  }
-
-  if (!tokenSet.access_token) {
-    res.status(500).send("Token response did not include an access token");
-    return;
-  }
 
   const merchantCode = getMerchantCode(req);
   if (!merchantCode) {
