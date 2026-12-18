@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.2.7](https://github.com/sumup/sumup-ts/compare/v0.2.6...v0.2.7) (2026-12-18)
+
+
+### Bug Fixes
+
+* publishing ([88b42b9](https://github.com/sumup/sumup-ts/commit/88b42b939b4c691b24d9244cadace37a2a99a709))
+
+
+### Chores
+
+* **deps-dev:** bump playwright from 1.65.1 to 1.65.2 in /sdk ([#587](https://github.com/sumup/sumup-ts/issues/587)) ([a9b4886](https://github.com/sumup/sumup-ts/commit/a9b4886e2afd45f550c4327018f1ad956ca99198))
+* **deps-dev:** bump the rslib group in /sdk with 2 updates ([#585](https://github.com/sumup/sumup-ts/issues/585)) ([ee2cecf](https://github.com/sumup/sumup-ts/commit/ee2cecf09c9447d89afeeb227d3f8041f0d89553))
+* synced file(s) with sumup/apis ([#582](https://github.com/sumup/sumup-ts/issues/582)) ([0c99897](https://github.com/sumup/sumup-ts/commit/0c9989773dc6d61a7a11e8ae812606c974c4b828))
+* synced file(s) with sumup/apis ([#589](https://github.com/sumup/sumup-ts/issues/589)) ([bdbdf22](https://github.com/sumup/sumup-ts/commit/bdbdf221857bb74f9c074024335132133fef678f))
+
 ## [0.2.6](https://github.com/sumup/sumup-ts/compare/v0.2.5...v0.2.6) (2026-12-09)
 
 
