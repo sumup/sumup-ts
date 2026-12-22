@@ -5,8 +5,4 @@
  * according to this type.
  */
 export type SaleItemFeatureValueType =
-  | "TEXT"
-  | "INTEGER"
-  | "DECIMAL"
-  | "DATE"
-  | "BOOLEAN";
+  "TEXT" | "INTEGER" | "DECIMAL" | "DATE" | "BOOLEAN";

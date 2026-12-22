@@ -4,8 +4,4 @@
  * The status of the membership.
  */
 export type MembershipStatus =
-  | "accepted"
-  | "pending"
-  | "expired"
-  | "disabled"
-  | "unknown";
+  "accepted" | "pending" | "expired" | "disabled" | "unknown";

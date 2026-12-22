@@ -11,7 +11,4 @@
  * - `PAYOUT_DEDUCTION`: An amount deducted from a merchant payout, for example to cover a refund or chargeback.
  */
 export type TransactionEventType =
-  | "PAYOUT"
-  | "CHARGE_BACK"
-  | "REFUND"
-  | "PAYOUT_DEDUCTION";
+  "PAYOUT" | "CHARGE_BACK" | "REFUND" | "PAYOUT_DEDUCTION";
