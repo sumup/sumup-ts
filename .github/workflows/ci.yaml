@@ -94,7 +94,7 @@ jobs:
           client-id: ${{ secrets.SUMUP_BOT_APP_ID }}
           private-key: ${{ secrets.SUMUP_BOT_PRIVATE_KEY }}
 
-      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+      - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         with:
           skip-github-pull-request: "${{ startsWith(github.event.head_commit.message, 'release: ') }}"
           token: ${{ steps.app-token.outputs.token }}
