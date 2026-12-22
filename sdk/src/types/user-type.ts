@@ -4,7 +4,4 @@
  * Type of the user account.
  */
 export type UserType =
-  | "user"
-  | "managed_user"
-  | "service_account"
-  | "system_account";
+  "user" | "managed_user" | "service_account" | "system_account";

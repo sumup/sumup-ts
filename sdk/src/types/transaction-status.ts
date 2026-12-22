@@ -12,8 +12,4 @@
  * - `REFUNDED`: The transaction was refunded in full or in part.
  */
 export type TransactionStatus =
-  | "SUCCESSFUL"
-  | "CANCELLED"
-  | "FAILED"
-  | "PENDING"
-  | "REFUNDED";
+  "SUCCESSFUL" | "CANCELLED" | "FAILED" | "PENDING" | "REFUNDED";

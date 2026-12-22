@@ -7,8 +7,4 @@
  *
  */
 export type DiscountClass =
-  | "ITEM"
-  | "CATEGORY"
-  | "BUNDLE"
-  | "BUY_X_GET_Y"
-  | "MEAL_DEAL";
+  "ITEM" | "CATEGORY" | "BUNDLE" | "BUY_X_GET_Y" | "MEAL_DEAL";
