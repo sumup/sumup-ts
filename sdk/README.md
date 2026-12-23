@@ -59,7 +59,7 @@ The SDK provides:
 
 Before making requests:
 
-1. Create a SumUp API key, see [Authorization](https://developer.sumup.com/developer-resources/authorization/) guide in the SumUp Developer portal.
+1. Create a SumUp API key, see [Authorization](https://developer.sumup.com/resources/authorization/) guide in the SumUp Developer portal.
 2. Export your credentials as environment variables.
 3. Use your merchant code for merchant-scoped requests and examples.
 
