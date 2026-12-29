@@ -66,8 +66,6 @@ export type Company = {
    * HTTP(S) URL of the company's website.
    *
    *
-   * Format: uri
-   *
    * Min length: 1
    *
    * Max length: 255

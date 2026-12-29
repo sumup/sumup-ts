@@ -4,7 +4,7 @@ import type { Address } from "./address";
 import type { Branding } from "./branding";
 
 /**
- * Business information about the merchant. This information will be visible to the merchant's customers.
+ * A Merchant's _public_ profile intended to be used for their customers. The information has no regulatory relevance and is voluntarily provided by Users for their Merchant.
  *
  */
 export type BusinessProfile = {
