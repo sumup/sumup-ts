@@ -161,6 +161,18 @@ describe("code sample catalog", () => {
     expect(JSON.stringify(example)).toContain('"sample"');
   });
 
+  it("registers a handler for each webhook using its wire name", async () => {
+    const { samples } = await catalog();
+    const spec = await loadSpec(resolve(repositoryRoot, "openapi.json"));
+    for (const [type, item] of Object.entries(spec.webhooks ?? {})) {
+      if ("$ref" in item) throw new Error("Expected an inline webhook");
+      const sample = samples.find((entry) => entry.eventType === type);
+      expect(sample?.operationId).toBe(item.post?.operationId);
+      expect(sample?.sample).toContain(`events.on("${type}",`);
+      expect(sample?.sample).not.toContain("events.handle(");
+    }
+  });
+
   it("type-checks every program against the local SDK", async () => {
     const generated = await catalog();
     const output = mkdtempSync(join(tmpdir(), "sumup-ts-code-samples-"));
