@@ -6,6 +6,7 @@ import type { Document } from "./openapi";
 import { schemaNameToTypeName } from "./schema";
 
 type Definition = {
+  operationId: string;
   name: string;
   type: string;
   object: string;
@@ -30,7 +31,12 @@ export function collectEventDefinitions(spec: Document): Definition[] {
       const name = `${Case.pascal(item.post.operationId.replace(/Webhook$/, ""))}Event`;
       if (names.has(name)) throw new Error(`Duplicate event class ${name}`);
       names.add(name);
-      return { name, type, object: schemaNameToTypeName(schema) };
+      return {
+        operationId: item.post.operationId,
+        name,
+        type,
+        object: schemaNameToTypeName(schema),
+      };
     });
 }
 

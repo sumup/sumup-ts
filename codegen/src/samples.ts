@@ -7,6 +7,7 @@ import {
   operationMethodName,
   queryParameterName,
 } from "./base";
+import { collectEventDefinitions } from "./events";
 import type {
   Document,
   OperationObject,
@@ -33,7 +34,8 @@ export interface CodeSample {
   summary?: string;
   description?: string;
   httpMethod: string;
-  path: string;
+  path?: string;
+  eventType?: string;
   sample: string;
 }
 
@@ -57,7 +59,7 @@ export function buildSampleCatalog(
   }
 
   const parents = resourceParents(spec);
-  const samples = iterPathConfig(spec.paths).flatMap(
+  const samples: CodeSample[] = iterPathConfig(spec.paths).flatMap(
     ({ methodSpec: operation, method, opId, path, pathSpec }) => {
       const tag = operation.tags?.[0];
       if (!tag) throw new Error(`Operation ${opId} has no tag`);
@@ -77,6 +79,25 @@ export function buildSampleCatalog(
       }));
     },
   );
+
+  for (const { operationId, type } of collectEventDefinitions(spec)) {
+    samples.push({
+      id: operationId,
+      operationId,
+      httpMethod: "POST",
+      eventType: type,
+      sample: `import SumUp from "@sumup/sdk";
+
+const client = new SumUp({ apiKey: process.env.SUMUP_API_KEY });
+const events = client.eventsHandler(process.env.SUMUP_EVENT_SECRET!, () => {});
+
+// Select ${type} under Event destinations in the SumUp Dashboard.
+events.on(${JSON.stringify(type)}, (event) => {
+  console.log(event.id);
+});
+`,
+    });
+  }
 
   samples.sort((left, right) =>
     left.id < right.id ? -1 : left.id > right.id ? 1 : 0,
