@@ -91,7 +91,6 @@ export function buildSampleCatalog(
 const client = new SumUp({ apiKey: process.env.SUMUP_API_KEY });
 const events = client.eventsHandler(process.env.SUMUP_EVENT_SECRET!, () => {});
 
-// Select ${type} under Event destinations in the SumUp Dashboard.
 events.on(${JSON.stringify(type)}, (event) => {
   console.log(event.id);
 });
