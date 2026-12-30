@@ -98,6 +98,8 @@ export type CreateMerchantMemberParams = {
   /**
    * List of roles to assign to the new member.
    *
+   * Unique items only
+   *
    * Min items: 1
    *
    * Max items: 124
@@ -109,6 +111,8 @@ export type CreateMerchantMemberParams = {
 
 export type UpdateMerchantMemberParams = {
   /**
+   * Unique items only
+   *
    * Min items: 1
    *
    * Max items: 124

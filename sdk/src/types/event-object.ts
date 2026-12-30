@@ -8,7 +8,7 @@ export type EventObject = {
   /**
    * Type of the resource associated with the event
    */
-  type: "member" | "reader";
+  type: "checkout" | "member" | "reader" | "role" | "sale";
   /**
    * URL pointing to the resource or relevant documentation
    *

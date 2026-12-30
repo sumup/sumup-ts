@@ -3987,6 +3987,7 @@
                     "description": "List of roles to assign to the new member.",
                     "minItems": 1,
                     "maxItems": 124,
+                    "uniqueItems": true,
                     "items": {
                       "type": "string",
                       "maxLength": 64
@@ -4218,6 +4219,7 @@
                     "type": "array",
                     "minItems": 1,
                     "maxItems": 124,
+                    "uniqueItems": true,
                     "items": {
                       "type": "string",
                       "maxLength": 64
@@ -14057,8 +14059,11 @@
             "type": "string",
             "description": "Type of the resource associated with the event",
             "enum": [
+              "checkout",
               "member",
-              "reader"
+              "reader",
+              "role",
+              "sale"
             ]
           },
           "url": {
