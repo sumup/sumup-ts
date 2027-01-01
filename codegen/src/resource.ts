@@ -31,12 +31,10 @@ import {
 
 function deprecationDoc(operation: OperationObject): string {
   const details = operation["x-deprecation"];
-  const description =
-    details?.description?.trim() || operation["x-deprecation-notice"]?.trim();
   const successor = details?.["successor-version"];
   return [
     operation.deprecated && "@deprecated",
-    description,
+    details?.description?.trim(),
     details?.date && `Deprecation on ${details.date}.`,
     details?.sunset && `Sunset on ${details.sunset}.`,
     successor && `Use \`${successor}\` instead.`,

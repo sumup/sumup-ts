@@ -161,6 +161,12 @@ test("operation deprecation docs cover both response variants", async () => {
     tags: ["Widgets"],
     responses: { "204": { description: "OK" } },
   };
+  const legacy = {
+    ...shared,
+    operationId: "deleteWidget",
+    deprecated: true,
+    "x-deprecation-notice": "Legacy notice",
+  };
   const spec: Document = {
     openapi: "3.1.0",
     info: { title: "Test", version: "1" },
@@ -173,7 +179,6 @@ test("operation deprecation docs cover both response variants", async () => {
           operationId: "getWidgets",
           summary: "List widgets",
           deprecated: true,
-          "x-deprecation-notice": "Old notice",
           "x-deprecation": {
             description: "Upgrade now.",
             date: "2027-01-01",
@@ -187,12 +192,7 @@ test("operation deprecation docs cover both response variants", async () => {
           operationId: "createWidget",
           "x-deprecation": { documentation: "/policy" },
         },
-        delete: {
-          ...shared,
-          operationId: "deleteWidget",
-          deprecated: true,
-          "x-deprecation-notice": "Legacy notice",
-        },
+        delete: legacy,
       },
     },
   };
@@ -203,11 +203,11 @@ test("operation deprecation docs cover both response variants", async () => {
       "utf8",
     );
     expect(source).toContain("List widgets");
-    expect(source).not.toContain("Old notice");
     const notice =
       "@deprecated Upgrade now. Deprecation on 2027-01-01. Sunset on 2027-07-01. Use `/v2/widgets` instead. [Documentation](https://example.com/guide)";
     expect(source.split(notice)).toHaveLength(3);
-    expect(source).toContain("@deprecated Legacy notice");
+    expect(source).not.toContain("Legacy notice");
+    expect(source.match(/@deprecated/g)).toHaveLength(4);
     expect(source).toContain("[Documentation](/policy)");
     expect(source).not.toContain("@deprecated [Documentation](/policy)");
   } finally {
