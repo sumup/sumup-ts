@@ -34,7 +34,7 @@ export type Membership = {
   /**
    * User's permissions.
    *
-   * @deprecated: Permissions include only legacy permissions, please use roles instead. Member access is based on their roles within a given resource and the permissions these roles grant.
+   * @deprecated
    */
   permissions: string[];
   /**

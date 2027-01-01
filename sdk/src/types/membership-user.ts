@@ -23,13 +23,13 @@ export type MembershipUser = {
   /**
    * True if the user is a virtual user (operator).
    *
-   * @deprecated: Rely on `type` instead.
+   * @deprecated
    */
   virtual_user: boolean;
   /**
    * True if the user is a service account.
    *
-   * @deprecated: Rely on `type` instead.
+   * @deprecated
    */
   service_account_user: boolean;
   /**
