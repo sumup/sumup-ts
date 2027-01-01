@@ -1,5 +1,39 @@
 # Changelog
 
+## [0.2.7](https://github.com/sumup/sumup-ts/compare/v0.2.6...v0.2.7) (2027-01-01)
+
+
+### Features
+
+* add opt-in SDK logging for API deprecations ([#613](https://github.com/sumup/sumup-ts/issues/613)) ([3502fe6](https://github.com/sumup/sumup-ts/commit/3502fe620c7df4b9cd25d884fd899ce5110272b5))
+
+
+### Bug Fixes
+
+* publishing ([88b42b9](https://github.com/sumup/sumup-ts/commit/88b42b939b4c691b24d9244cadace37a2a99a709))
+
+
+### Chores
+
+* **deps-dev:** bump @biomejs/biome from 2.6.9 to 2.6.11 in /sdk ([#588](https://github.com/sumup/sumup-ts/issues/588)) ([6e9c4d1](https://github.com/sumup/sumup-ts/commit/6e9c4d11e340ecb935212b604ba2494318863c97))
+* **deps-dev:** bump @types/node from 26.6.11 to 26.6.12 in /sdk ([#595](https://github.com/sumup/sumup-ts/issues/595)) ([34a5694](https://github.com/sumup/sumup-ts/commit/34a5694fd75f30d8ec53e19e8d936eae1eb7f582))
+* **deps-dev:** bump playwright from 1.65.1 to 1.65.2 in /sdk ([#587](https://github.com/sumup/sumup-ts/issues/587)) ([a9b4886](https://github.com/sumup/sumup-ts/commit/a9b4886e2afd45f550c4327018f1ad956ca99198))
+* **deps-dev:** bump playwright from 1.65.2 to 1.66.0 in /sdk ([#596](https://github.com/sumup/sumup-ts/issues/596)) ([f1175ea](https://github.com/sumup/sumup-ts/commit/f1175eaf4a0f4418c228087264d9186638b8522a))
+* **deps-dev:** bump playwright from 1.66.0 to 1.66.1 in /sdk ([#607](https://github.com/sumup/sumup-ts/issues/607)) ([9a9f32c](https://github.com/sumup/sumup-ts/commit/9a9f32c0f0344d850c11964217e134e3c7e9f190))
+* **deps-dev:** bump the rslib group in /sdk with 2 updates ([#585](https://github.com/sumup/sumup-ts/issues/585)) ([ee2cecf](https://github.com/sumup/sumup-ts/commit/ee2cecf09c9447d89afeeb227d3f8041f0d89553))
+* **deps-dev:** bump the rslib group in /sdk with 2 updates ([#594](https://github.com/sumup/sumup-ts/issues/594)) ([b14b4d8](https://github.com/sumup/sumup-ts/commit/b14b4d89a8493700700e21c702c847ef53c11f2e))
+* **deps-dev:** bump the rslib group in /sdk with 2 updates ([#604](https://github.com/sumup/sumup-ts/issues/604)) ([6142ac7](https://github.com/sumup/sumup-ts/commit/6142ac7e7f012f2b69e5d0150c7177c49b36aae8))
+* synced file(s) with sumup/apis ([#582](https://github.com/sumup/sumup-ts/issues/582)) ([0c99897](https://github.com/sumup/sumup-ts/commit/0c9989773dc6d61a7a11e8ae812606c974c4b828))
+* synced file(s) with sumup/apis ([#589](https://github.com/sumup/sumup-ts/issues/589)) ([bdbdf22](https://github.com/sumup/sumup-ts/commit/bdbdf221857bb74f9c074024335132133fef678f))
+* synced file(s) with sumup/apis ([#608](https://github.com/sumup/sumup-ts/issues/608)) ([3e3bfd6](https://github.com/sumup/sumup-ts/commit/3e3bfd6a5bfc9d57e30651a51b8ca7d83918ac2f))
+* synced file(s) with sumup/apis ([#611](https://github.com/sumup/sumup-ts/issues/611)) ([03aa0d3](https://github.com/sumup/sumup-ts/commit/03aa0d30f2413219e0f57a9c2187b885367e4170))
+
+
+### Documentation
+
+* update developer links for authorization ([#598](https://github.com/sumup/sumup-ts/issues/598)) ([1d8b35b](https://github.com/sumup/sumup-ts/commit/1d8b35bac51e17851ceb7456626c16e4f67b637b))
+* use the shorter developer guide URLs ([#599](https://github.com/sumup/sumup-ts/issues/599)) ([6b493b1](https://github.com/sumup/sumup-ts/commit/6b493b17669ed6efc471ae9c83c35c0948c8b152))
+
 ## [0.2.6](https://github.com/sumup/sumup-ts/compare/v0.2.5...v0.2.6) (2026-12-09)
 
 
