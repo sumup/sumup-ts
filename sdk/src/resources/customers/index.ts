@@ -41,7 +41,6 @@ export class Customers extends APIResource {
    */
   create(body: Customer, options?: RequestOptions): Promise<Customer> {
     return this._client.post<Customer>({
-      operationId: "CreateCustomer",
       path: `/v0.1/customers`,
       body,
       ...options,
@@ -53,7 +52,6 @@ export class Customers extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<Customer>> {
     return this._client.postWithResponse<Customer>({
-      operationId: "CreateCustomer",
       path: `/v0.1/customers`,
       body,
       ...options,
@@ -65,7 +63,6 @@ export class Customers extends APIResource {
    */
   get(customerId: string, options?: RequestOptions): Promise<Customer> {
     return this._client.get<Customer>({
-      operationId: "GetCustomer",
       path: `/v0.1/customers/${customerId}`,
       ...options,
     });
@@ -76,7 +73,6 @@ export class Customers extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<Customer>> {
     return this._client.getWithResponse<Customer>({
-      operationId: "GetCustomer",
       path: `/v0.1/customers/${customerId}`,
       ...options,
     });
@@ -93,7 +89,6 @@ export class Customers extends APIResource {
     options?: RequestOptions,
   ): Promise<Customer> {
     return this._client.put<Customer>({
-      operationId: "UpdateCustomer",
       path: `/v0.1/customers/${customerId}`,
       body,
       ...options,
@@ -106,7 +101,6 @@ export class Customers extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<Customer>> {
     return this._client.putWithResponse<Customer>({
-      operationId: "UpdateCustomer",
       path: `/v0.1/customers/${customerId}`,
       body,
       ...options,
@@ -121,7 +115,6 @@ export class Customers extends APIResource {
     options?: RequestOptions,
   ): Promise<PaymentInstrumentResponse[]> {
     return this._client.get<PaymentInstrumentResponse[]>({
-      operationId: "ListPaymentInstruments",
       path: `/v0.1/customers/${customerId}/payment-instruments`,
       ...options,
     });
@@ -132,7 +125,6 @@ export class Customers extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<PaymentInstrumentResponse[]>> {
     return this._client.getWithResponse<PaymentInstrumentResponse[]>({
-      operationId: "ListPaymentInstruments",
       path: `/v0.1/customers/${customerId}/payment-instruments`,
       ...options,
     });
@@ -147,7 +139,6 @@ export class Customers extends APIResource {
     options?: RequestOptions,
   ): Promise<void> {
     return this._client.delete<void>({
-      operationId: "DeactivatePaymentInstrument",
       path: `/v0.1/customers/${customerId}/payment-instruments/${token}`,
       ...options,
     });
@@ -159,7 +150,6 @@ export class Customers extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<void>> {
     return this._client.deleteWithResponse<void>({
-      operationId: "DeactivatePaymentInstrument",
       path: `/v0.1/customers/${customerId}/payment-instruments/${token}`,
       ...options,
     });

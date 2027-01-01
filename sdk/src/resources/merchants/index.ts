@@ -19,7 +19,6 @@ export class Merchants extends APIResource {
    */
   get(merchantCode: string, options?: RequestOptions): Promise<Merchant> {
     return this._client.get<Merchant>({
-      operationId: "GetMerchant",
       path: `/v1/merchants/${merchantCode}`,
       ...options,
     });
@@ -30,7 +29,6 @@ export class Merchants extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<Merchant>> {
     return this._client.getWithResponse<Merchant>({
-      operationId: "GetMerchant",
       path: `/v1/merchants/${merchantCode}`,
       ...options,
     });
@@ -44,7 +42,6 @@ export class Merchants extends APIResource {
     options?: RequestOptions,
   ): Promise<ListPersonsResponseBody> {
     return this._client.get<ListPersonsResponseBody>({
-      operationId: "ListPersons",
       path: `/v1/merchants/${merchantCode}/persons`,
       ...options,
     });
@@ -55,7 +52,6 @@ export class Merchants extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<ListPersonsResponseBody>> {
     return this._client.getWithResponse<ListPersonsResponseBody>({
-      operationId: "ListPersons",
       path: `/v1/merchants/${merchantCode}/persons`,
       ...options,
     });
@@ -70,7 +66,6 @@ export class Merchants extends APIResource {
     options?: RequestOptions,
   ): Promise<Person> {
     return this._client.get<Person>({
-      operationId: "GetPerson",
       path: `/v1/merchants/${merchantCode}/persons/${personId}`,
       ...options,
     });
@@ -82,7 +77,6 @@ export class Merchants extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<Person>> {
     return this._client.getWithResponse<Person>({
-      operationId: "GetPerson",
       path: `/v1/merchants/${merchantCode}/persons/${personId}`,
       ...options,
     });

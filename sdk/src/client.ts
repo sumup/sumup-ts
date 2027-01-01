@@ -5,7 +5,6 @@ import { VERSION } from "./version";
 const DEFAULT_HOST = "https://api.sumup.com";
 
 interface DeprecationNotice {
-  operationId: string;
   deprecatedAt?: Date;
   sunsetAt?: Date;
   successorVersion?: string;
@@ -151,7 +150,6 @@ export class HTTPClient {
     path,
     query,
     host: hostOverride,
-    operationId,
     ...requestOptions
   }: Core.FullRequestOptions): Promise<Core.WithResponse<T>> {
     const host = hostOverride || this.host;
@@ -170,7 +168,6 @@ export class HTTPClient {
     };
     const response = await this.do(url, init, {
       maxRetries,
-      operationId,
       signal: fetchParams.signal,
       timeout,
     });
@@ -179,11 +176,11 @@ export class HTTPClient {
     return { data, response };
   }
 
-  private reportDeprecation(operationId: string, headers: Headers): void {
+  private reportDeprecation(headers: Headers): void {
     if (!this.logger) return;
     const date = headers.get("deprecation")?.match(/^@(-?\d{1,15})$/);
     const sunset = headers.get("sunset");
-    const notice: DeprecationNotice = { operationId };
+    const notice: DeprecationNotice = {};
     if (date) {
       const value = new Date(Number(date[1]) * 1000);
       if (Number.isFinite(value.getTime())) notice.deprecatedAt = value;
@@ -203,9 +200,9 @@ export class HTTPClient {
     }
 
     try {
-      Promise.resolve(this.logger.warn("sumup.api.deprecation", notice)).catch(
-        () => {},
-      );
+      Promise.resolve(
+        this.logger.warn("SumUp API deprecation notice", notice),
+      ).catch(() => {});
     } catch {
       // A diagnostic must not fail the request or trigger a retry.
     }
@@ -216,7 +213,6 @@ export class HTTPClient {
     init: RequestInit,
     options: {
       maxRetries?: number;
-      operationId?: string;
       signal?: AbortSignal | null;
       timeout?: number;
     },
@@ -235,8 +231,7 @@ export class HTTPClient {
         if (!res.ok && attempt < maxRetries && isRetryableStatus(res.status)) {
           continue;
         }
-        if (options.operationId)
-          this.reportDeprecation(options.operationId, res.headers);
+        this.reportDeprecation(res.headers);
         if (!res.ok) {
           throw await Core.APIError.fromResponse(res);
         }

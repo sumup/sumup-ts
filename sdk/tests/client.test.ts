@@ -220,7 +220,6 @@ describe("generated signatures", () => {
     });
 
     expect(getSpy).toHaveBeenCalledWith({
-      operationId: "ListTransactionsV2.1",
       path: "/v2.1/merchants/MC123/transactions/history",
       query: {
         limit: 10,
@@ -239,7 +238,6 @@ describe("generated signatures", () => {
     client.checkouts.list(undefined, { timeout: 25 });
 
     expect(getSpy).toHaveBeenCalledWith({
-      operationId: "ListCheckouts",
       path: "/v0.1/checkouts",
       query: undefined,
       timeout: 25,
@@ -255,7 +253,6 @@ describe("generated signatures", () => {
     client.checkouts.listWithResponse(undefined, { timeout: 25 });
 
     expect(getWithResponseSpy).toHaveBeenCalledWith({
-      operationId: "ListCheckouts",
       path: "/v0.1/checkouts",
       query: undefined,
       timeout: 25,
@@ -394,7 +391,7 @@ describe("SDK logging", () => {
     const warn = rs.fn(() => {
       throw new Error("logger unavailable");
     });
-    const client = new SumUp({ logger: { ...console, warn: warn } });
+    const client = new SumUp({ logger: { ...console, warn } });
     const headers = new Headers({
       Deprecation: "@1798761600",
       "Content-Type": "application/json",
@@ -416,8 +413,7 @@ describe("SDK logging", () => {
     await client.checkouts.get("first", { maxRetries: 1 });
     await client.checkouts.getWithResponse("second");
     expect(warn).toHaveBeenCalledTimes(2);
-    expect(warn).toHaveBeenCalledWith("sumup.api.deprecation", {
-      operationId: "GetCheckout",
+    expect(warn).toHaveBeenCalledWith("SumUp API deprecation notice", {
       deprecatedAt: new Date("2027-01-01"),
       successorVersion: "/v2",
       documentation: "/guide",
@@ -443,9 +439,7 @@ describe("SDK logging", () => {
           }),
       ),
     );
-    await new SumUp({ logger: { ...console, warn: warn } }).checkouts.get(
-      "first",
-    );
+    await new SumUp({ logger: { ...console, warn } }).checkouts.get("first");
     expect(warn).not.toHaveBeenCalled();
   });
 

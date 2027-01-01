@@ -66,7 +66,6 @@ export type RequestOptions = {
 /** All arguments to \`request()\` */
 export type FullRequestOptions = RequestOptions & {
   path: string;
-  operationId?: string;
   query?: QueryParams;
   body?: unknown;
   method?: HTTPMethod;

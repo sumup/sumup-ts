@@ -86,7 +86,6 @@ export class Memberships extends APIResource {
     options?: RequestOptions,
   ): Promise<ListMembershipsResponse> {
     return this._client.get<ListMembershipsResponse>({
-      operationId: "ListMemberships",
       path: `/v0.1/memberships`,
       query,
       ...options,
@@ -98,7 +97,6 @@ export class Memberships extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<ListMembershipsResponse>> {
     return this._client.getWithResponse<ListMembershipsResponse>({
-      operationId: "ListMemberships",
       path: `/v0.1/memberships`,
       query,
       ...options,

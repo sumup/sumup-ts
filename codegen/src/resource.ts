@@ -391,7 +391,6 @@ export class ${resourceClassName} extends APIResource {`);
 
     writer.w(`options?: RequestOptions): Promise<${successType}> {
          return this._client.${method}<${successType}>({
-           operationId: ${JSON.stringify(opId)},
            path: ${pathToTemplateStr(path)},`);
     if (methodSpec.requestBody) {
       writer.w("  body,");
@@ -437,7 +436,6 @@ export class ${resourceClassName} extends APIResource {`);
     writer.w(
       `options?: RequestOptions): Promise<WithResponse<${successType}>> {
          return this._client.${method}WithResponse<${successType}>({
-           operationId: ${JSON.stringify(opId)},
            path: ${pathToTemplateStr(path)},`,
     );
     if (methodSpec.requestBody) {

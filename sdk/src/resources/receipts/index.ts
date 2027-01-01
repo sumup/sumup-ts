@@ -34,7 +34,6 @@ export class Receipts extends APIResource {
     options?: RequestOptions,
   ): Promise<Receipt> {
     return this._client.get<Receipt>({
-      operationId: "GetReceipt",
       path: `/v1.1/receipts/${transactionId}`,
       query,
       ...options,
@@ -47,7 +46,6 @@ export class Receipts extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<Receipt>> {
     return this._client.getWithResponse<Receipt>({
-      operationId: "GetReceipt",
       path: `/v1.1/receipts/${transactionId}`,
       query,
       ...options,

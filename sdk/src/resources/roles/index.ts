@@ -63,7 +63,6 @@ export class Roles extends APIResource {
     options?: RequestOptions,
   ): Promise<ListMerchantRolesResponse> {
     return this._client.get<ListMerchantRolesResponse>({
-      operationId: "ListMerchantRoles",
       path: `/v0.1/merchants/${merchantCode}/roles`,
       ...options,
     });
@@ -74,7 +73,6 @@ export class Roles extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<ListMerchantRolesResponse>> {
     return this._client.getWithResponse<ListMerchantRolesResponse>({
-      operationId: "ListMerchantRoles",
       path: `/v0.1/merchants/${merchantCode}/roles`,
       ...options,
     });
@@ -89,7 +87,6 @@ export class Roles extends APIResource {
     options?: RequestOptions,
   ): Promise<Role> {
     return this._client.post<Role>({
-      operationId: "CreateMerchantRole",
       path: `/v0.1/merchants/${merchantCode}/roles`,
       body,
       ...options,
@@ -102,7 +99,6 @@ export class Roles extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<Role>> {
     return this._client.postWithResponse<Role>({
-      operationId: "CreateMerchantRole",
       path: `/v0.1/merchants/${merchantCode}/roles`,
       body,
       ...options,
@@ -118,7 +114,6 @@ export class Roles extends APIResource {
     options?: RequestOptions,
   ): Promise<Role> {
     return this._client.get<Role>({
-      operationId: "GetMerchantRole",
       path: `/v0.1/merchants/${merchantCode}/roles/${roleId}`,
       ...options,
     });
@@ -130,7 +125,6 @@ export class Roles extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<Role>> {
     return this._client.getWithResponse<Role>({
-      operationId: "GetMerchantRole",
       path: `/v0.1/merchants/${merchantCode}/roles/${roleId}`,
       ...options,
     });
@@ -145,7 +139,6 @@ export class Roles extends APIResource {
     options?: RequestOptions,
   ): Promise<void> {
     return this._client.delete<void>({
-      operationId: "DeleteMerchantRole",
       path: `/v0.1/merchants/${merchantCode}/roles/${roleId}`,
       ...options,
     });
@@ -157,7 +150,6 @@ export class Roles extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<void>> {
     return this._client.deleteWithResponse<void>({
-      operationId: "DeleteMerchantRole",
       path: `/v0.1/merchants/${merchantCode}/roles/${roleId}`,
       ...options,
     });
@@ -175,7 +167,6 @@ export class Roles extends APIResource {
     options?: RequestOptions,
   ): Promise<Role> {
     return this._client.patch<Role>({
-      operationId: "UpdateMerchantRole",
       path: `/v0.1/merchants/${merchantCode}/roles/${roleId}`,
       body,
       ...options,
@@ -189,7 +180,6 @@ export class Roles extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<Role>> {
     return this._client.patchWithResponse<Role>({
-      operationId: "UpdateMerchantRole",
       path: `/v0.1/merchants/${merchantCode}/roles/${roleId}`,
       body,
       ...options,
