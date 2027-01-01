@@ -385,3 +385,81 @@ describe("transport errors", () => {
     ).rejects.toBe(cause);
   });
 });
+
+describe("SDK logging", () => {
+  it("logs each final response even when the logger throws", async () => {
+    const warn = rs.fn(() => {
+      throw new Error("logger unavailable");
+    });
+    const client = new SumUp({ logger: { ...console, warn } });
+    const headers = new Headers({
+      Deprecation: "@1798761600",
+      "Content-Type": "application/json",
+    });
+    headers.append("Link", '</next>; rel="next"');
+    headers.append(
+      "Link",
+      '</v2>; rel="successor-version", </guide>; rel="deprecation"',
+    );
+    rs.stubGlobal(
+      "fetch",
+      rs
+        .fn()
+        .mockResolvedValueOnce(
+          new Response("", { status: 503, headers: { Deprecation: "@1" } }),
+        )
+        .mockImplementation(() => new Response("{}", { headers })),
+    );
+    await client.checkouts.get("first", { maxRetries: 1 });
+    await client.checkouts.getWithResponse("second");
+    expect(warn).toHaveBeenCalledTimes(2);
+    expect(warn).toHaveBeenCalledWith("SumUp API deprecation notice", {
+      deprecatedAt: new Date("2027-01-01"),
+      successorVersion: "/v2",
+      documentation: "/guide",
+    });
+    headers.set("Sunset", "Thu, 01 Jul 2027 00:00:00 GMT");
+    await client.checkouts.get("third");
+    expect(warn).toHaveBeenCalledTimes(3);
+  });
+
+  it("ignores policy links without valid dates", async () => {
+    const warn = rs.fn();
+    rs.stubGlobal(
+      "fetch",
+      rs.fn(
+        () =>
+          new Response("{}", {
+            headers: {
+              "Content-Type": "application/json",
+              Deprecation: "invalid",
+              Sunset: "123",
+              Link: '</policy>; rel="deprecation"',
+            },
+          }),
+      ),
+    );
+    await new SumUp({ logger: { ...console, warn } }).checkouts.get("first");
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it("stays silent until a logger is provided", async () => {
+    const warn = rs.spyOn(console, "warn").mockImplementation(() => {});
+    rs.stubGlobal(
+      "fetch",
+      rs.fn(
+        () =>
+          new Response("{}", {
+            headers: {
+              "Content-Type": "application/json",
+              Sunset: "Thu, 01 Jul 2027 00:00:00 GMT",
+            },
+          }),
+      ),
+    );
+    await new SumUp().checkouts.get("first");
+    expect(warn).not.toHaveBeenCalled();
+    await new SumUp({ logger: console }).checkouts.get("second");
+    expect(warn).toHaveBeenCalledTimes(1);
+  });
+});
