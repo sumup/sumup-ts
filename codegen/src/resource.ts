@@ -21,6 +21,7 @@ import type {
 import { schemaNameToTypeName, schemaToTypes } from "./schema";
 import { type ResourceParents, resourceDirectory } from "./tag-hierarchy";
 import {
+  deprecationDescription,
   docComment,
   errorType,
   extractDoc,
@@ -31,12 +32,10 @@ import {
 
 function deprecationDoc(operation: OperationObject): string {
   const details = operation["x-deprecation"];
-  const description =
-    details?.description?.trim() || operation["x-deprecation-notice"]?.trim();
   const successor = details?.["successor-version"];
   return [
     operation.deprecated && "@deprecated",
-    description,
+    deprecationDescription(operation),
     details?.date && `Deprecation on ${details.date}.`,
     details?.sunset && `Sunset on ${details.sunset}.`,
     successor && `Use \`${successor}\` instead.`,

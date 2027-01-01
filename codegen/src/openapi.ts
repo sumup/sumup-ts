@@ -12,9 +12,12 @@ export type ParameterObject = Omit<
 export type OperationObject<T extends object = object> = Omit<
   OpenAPIV3_1.OperationObject<T>,
   "parameters"
-> & {
-  parameters?: (ParameterObject | OpenAPIV3_1.ReferenceObject)[];
-  "x-codegen"?: { method_name?: string };
+> &
+  DeprecationExtensions & {
+    parameters?: (ParameterObject | OpenAPIV3_1.ReferenceObject)[];
+    "x-codegen"?: { method_name?: string };
+  };
+export type DeprecationExtensions = {
   "x-deprecation-notice"?: string;
   "x-deprecation"?: {
     description?: string;
