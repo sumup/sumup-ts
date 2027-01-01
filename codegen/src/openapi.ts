@@ -15,14 +15,14 @@ export type OperationObject<T extends object = object> = Omit<
 > & {
   parameters?: (ParameterObject | OpenAPIV3_1.ReferenceObject)[];
   "x-codegen"?: { method_name?: string };
-  "x-deprecation-notice"?: string;
-  "x-deprecation"?: {
-    description?: string;
-    date?: string;
-    sunset?: string;
-    "successor-version"?: string;
-    documentation?: string;
-  };
+  "x-deprecation"?: Deprecation;
+};
+export type Deprecation = {
+  description?: string;
+  date?: string;
+  sunset?: string;
+  "successor-version"?: string;
+  documentation?: string;
 };
 export type PathItemObject = Omit<
   OpenAPIV3_1.PathItemObject,

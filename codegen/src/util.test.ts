@@ -31,6 +31,17 @@ test("topologicalSort", () => {
   ).toEqual(["c", "b", "a", "d"]);
 });
 
+test("deprecated fields only use the structured description", () => {
+  const legacy = { deprecated: true, "x-deprecation-notice": "Old notice" };
+  expect(extractDoc(legacy)).toBe("@deprecated");
+  expect(
+    extractDoc({
+      deprecated: true,
+      "x-deprecation": { description: "Use roles." },
+    }),
+  ).toBe("@deprecated: Use roles.");
+});
+
 test("extractDoc does not include @readonly for readOnly fields", () => {
   expect(
     extractDoc({
