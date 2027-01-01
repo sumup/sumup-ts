@@ -31,6 +31,11 @@ test("topologicalSort", () => {
   ).toEqual(["c", "b", "a", "d"]);
 });
 
+test("boolean schemas have no documentation", () => {
+  expect(extractDoc(true)).toBe("");
+  expect(extractDoc(false)).toBe("");
+});
+
 test("extractDoc prefers the structured field deprecation description", () => {
   const legacy = { deprecated: true, "x-deprecation-notice": "Old notice" };
   expect(extractDoc(legacy)).toBe("@deprecated: Old notice");
