@@ -4,7 +4,7 @@ import { VERSION } from "./version";
 
 const DEFAULT_HOST = "https://api.sumup.com";
 
-export interface DeprecationNotice {
+interface DeprecationNotice {
   operationId: string;
   deprecatedAt?: Date;
   sunsetAt?: Date;
@@ -13,8 +13,8 @@ export interface DeprecationNotice {
 }
 
 export type APIConfig = {
-  /** Replace the default console warning or pass false to turn it off. */
-  deprecationWarnings?: false | ((notice: DeprecationNotice) => void);
+  /** Optional SDK logger. Logging is disabled by default. */
+  logger?: Pick<Console, "debug" | "info" | "warn" | "error">;
   apiKey?: string;
   host?: string;
   baseParams?: Core.RequestOptions;
@@ -26,20 +26,18 @@ export class HTTPClient {
   host: string;
   apiKey?: string;
   baseParams: Core.RequestOptions;
-  private readonly onDeprecation: APIConfig["deprecationWarnings"];
-  private readonly notices = new Map<string, string>();
+  private readonly logger: APIConfig["logger"];
 
   constructor({
     apiKey,
-    deprecationWarnings = (notice) =>
-      console.warn("SumUp API deprecation", notice),
+    logger,
     host = DEFAULT_HOST,
     baseParams = {},
     maxRetries = 0,
     timeout,
   }: APIConfig = {}) {
     this.host = host;
-    this.onDeprecation = deprecationWarnings;
+    this.logger = logger;
     this.apiKey = apiKey;
 
     const headers = new Headers({
@@ -182,7 +180,7 @@ export class HTTPClient {
   }
 
   private reportDeprecation(operationId: string, headers: Headers): void {
-    if (!this.onDeprecation) return;
+    if (!this.logger) return;
     const date = headers.get("deprecation")?.match(/^@(-?\d{1,15})$/);
     const sunset = headers.get("sunset");
     const notice: DeprecationNotice = { operationId };
@@ -204,11 +202,10 @@ export class HTTPClient {
       else notice.successorVersion = target;
     }
 
-    const key = JSON.stringify(notice);
-    if (this.notices.get(operationId) === key) return;
-    this.notices.set(operationId, key);
     try {
-      Promise.resolve(this.onDeprecation(notice)).catch(() => {});
+      Promise.resolve(this.logger.warn("sumup.api.deprecation", notice)).catch(
+        () => {},
+      );
     } catch {
       // A diagnostic must not fail the request or trigger a retry.
     }

@@ -389,12 +389,12 @@ describe("transport errors", () => {
   });
 });
 
-describe("API deprecations", () => {
-  it("reports the final response once per operation until its schedule changes", async () => {
-    const handler = rs.fn(() => {
+describe("SDK logging", () => {
+  it("logs each final response even when the logger throws", async () => {
+    const warn = rs.fn(() => {
       throw new Error("logger unavailable");
     });
-    const client = new SumUp({ deprecationWarnings: handler });
+    const client = new SumUp({ logger: { ...console, warn: warn } });
     const headers = new Headers({
       Deprecation: "@1798761600",
       "Content-Type": "application/json",
@@ -415,8 +415,8 @@ describe("API deprecations", () => {
     );
     await client.checkouts.get("first", { maxRetries: 1 });
     await client.checkouts.getWithResponse("second");
-    expect(handler).toHaveBeenCalledTimes(1);
-    expect(handler).toHaveBeenCalledWith({
+    expect(warn).toHaveBeenCalledTimes(2);
+    expect(warn).toHaveBeenCalledWith("sumup.api.deprecation", {
       operationId: "GetCheckout",
       deprecatedAt: new Date("2027-01-01"),
       successorVersion: "/v2",
@@ -424,11 +424,11 @@ describe("API deprecations", () => {
     });
     headers.set("Sunset", "Thu, 01 Jul 2027 00:00:00 GMT");
     await client.checkouts.get("third");
-    expect(handler).toHaveBeenCalledTimes(2);
+    expect(warn).toHaveBeenCalledTimes(3);
   });
 
   it("ignores policy links without valid dates", async () => {
-    const handler = rs.fn();
+    const warn = rs.fn();
     rs.stubGlobal(
       "fetch",
       rs.fn(
@@ -443,11 +443,13 @@ describe("API deprecations", () => {
           }),
       ),
     );
-    await new SumUp({ deprecationWarnings: handler }).checkouts.get("first");
-    expect(handler).not.toHaveBeenCalled();
+    await new SumUp({ logger: { ...console, warn: warn } }).checkouts.get(
+      "first",
+    );
+    expect(warn).not.toHaveBeenCalled();
   });
 
-  it("warns by default and supports opting out", async () => {
+  it("stays silent until a logger is provided", async () => {
     const warn = rs.spyOn(console, "warn").mockImplementation(() => {});
     rs.stubGlobal(
       "fetch",
@@ -462,7 +464,8 @@ describe("API deprecations", () => {
       ),
     );
     await new SumUp().checkouts.get("first");
-    await new SumUp({ deprecationWarnings: false }).checkouts.get("second");
+    expect(warn).not.toHaveBeenCalled();
+    await new SumUp({ logger: console }).checkouts.get("second");
     expect(warn).toHaveBeenCalledTimes(1);
   });
 });

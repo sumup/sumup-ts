@@ -123,11 +123,11 @@ const { data, response } = await client.merchants.getWithResponse(merchantCode);
 console.info(response.status, data);
 ```
 
-## API deprecation warnings
+## Logging
 
-When a response includes a valid `Deprecation` or `Sunset` date, the client warns through `console.warn` once per operation. It warns again if the dates or links change. The notice includes the OpenAPI operation ID, available dates, and any replacement and documentation links.
+SDK logging is off by default. Pass `logger` when creating the client, for example `new SumUp({ logger: console })`. You can also use an application logger that implements `debug`, `info`, `warn`, and `error`.
 
-Use `new SumUp({ deprecationWarnings: false })` to disable warnings, or supply a handler such as `new SumUp({ deprecationWarnings: notice => logger.warn(notice) })`.
+Each response with a valid `Deprecation` or `Sunset` date produces a `sumup.api.deprecation` warning when logging is enabled. The warning includes the operation ID, available dates, and any replacement and documentation links. Use your logger to filter or limit repeated warnings.
 
 ## Handling errors
 

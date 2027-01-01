@@ -28,7 +28,7 @@ export async function generateIndex(
 
   import { HTTPClient } from './client'
 
-  export type { APIConfig, DeprecationNotice } from './client'
+  export type { APIConfig } from './client'
   export { APIError, APIStatusError, BadRequestError, AuthenticationError, PermissionDeniedError, NotFoundError, ConflictError, UnprocessableEntityError, RateLimitError, InternalServerError, APIConnectionError, APITimeoutError, SumUpError } from './core'
   export type { RequestOptions, WithResponse } from './core'
   import { EventsHandler, parseEventNotification, parseEventNotificationWithoutVerification } from './events-handler'
