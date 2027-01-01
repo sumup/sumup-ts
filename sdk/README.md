@@ -123,6 +123,12 @@ const { data, response } = await client.merchants.getWithResponse(merchantCode);
 console.info(response.status, data);
 ```
 
+## API deprecation warnings
+
+When a response includes a valid `Deprecation` or `Sunset` date, the client warns through `console.warn` once per operation. It warns again if the dates or links change. The notice includes the OpenAPI operation ID, available dates, and any replacement and documentation links.
+
+Use `new SumUp({ deprecationWarnings: false })` to disable warnings, or supply a handler such as `new SumUp({ deprecationWarnings: notice => logger.warn(notice) })`.
+
 ## Handling errors
 
 Catch an API error to read its status and details. Problem responses provide typed fields:

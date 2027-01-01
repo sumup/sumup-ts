@@ -156,6 +156,7 @@ export class Members extends APIResource {
     options?: RequestOptions,
   ): Promise<ListMerchantMembersResponse> {
     return this._client.get<ListMerchantMembersResponse>({
+      operationId: "ListMerchantMembers",
       path: `/v0.1/merchants/${merchantCode}/members`,
       query,
       ...options,
@@ -168,6 +169,7 @@ export class Members extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<ListMerchantMembersResponse>> {
     return this._client.getWithResponse<ListMerchantMembersResponse>({
+      operationId: "ListMerchantMembers",
       path: `/v0.1/merchants/${merchantCode}/members`,
       query,
       ...options,
@@ -186,6 +188,7 @@ export class Members extends APIResource {
     options?: RequestOptions,
   ): Promise<Member> {
     return this._client.post<Member>({
+      operationId: "CreateMerchantMember",
       path: `/v0.1/merchants/${merchantCode}/members`,
       body,
       ...options,
@@ -198,6 +201,7 @@ export class Members extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<Member>> {
     return this._client.postWithResponse<Member>({
+      operationId: "CreateMerchantMember",
       path: `/v0.1/merchants/${merchantCode}/members`,
       body,
       ...options,
@@ -213,6 +217,7 @@ export class Members extends APIResource {
     options?: RequestOptions,
   ): Promise<Member> {
     return this._client.get<Member>({
+      operationId: "GetMerchantMember",
       path: `/v0.1/merchants/${merchantCode}/members/${memberId}`,
       ...options,
     });
@@ -224,6 +229,7 @@ export class Members extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<Member>> {
     return this._client.getWithResponse<Member>({
+      operationId: "GetMerchantMember",
       path: `/v0.1/merchants/${merchantCode}/members/${memberId}`,
       ...options,
     });
@@ -242,6 +248,7 @@ export class Members extends APIResource {
     options?: RequestOptions,
   ): Promise<Member> {
     return this._client.put<Member>({
+      operationId: "UpdateMerchantMember",
       path: `/v0.1/merchants/${merchantCode}/members/${memberId}`,
       body,
       ...options,
@@ -255,6 +262,7 @@ export class Members extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<Member>> {
     return this._client.putWithResponse<Member>({
+      operationId: "UpdateMerchantMember",
       path: `/v0.1/merchants/${merchantCode}/members/${memberId}`,
       body,
       ...options,
@@ -270,6 +278,7 @@ export class Members extends APIResource {
     options?: RequestOptions,
   ): Promise<void> {
     return this._client.delete<void>({
+      operationId: "DeleteMerchantMember",
       path: `/v0.1/merchants/${merchantCode}/members/${memberId}`,
       ...options,
     });
@@ -281,6 +290,7 @@ export class Members extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<void>> {
     return this._client.deleteWithResponse<void>({
+      operationId: "DeleteMerchantMember",
       path: `/v0.1/merchants/${merchantCode}/members/${memberId}`,
       ...options,
     });

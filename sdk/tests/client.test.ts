@@ -220,6 +220,7 @@ describe("generated signatures", () => {
     });
 
     expect(getSpy).toHaveBeenCalledWith({
+      operationId: "ListTransactionsV2.1",
       path: "/v2.1/merchants/MC123/transactions/history",
       query: {
         limit: 10,
@@ -238,6 +239,7 @@ describe("generated signatures", () => {
     client.checkouts.list(undefined, { timeout: 25 });
 
     expect(getSpy).toHaveBeenCalledWith({
+      operationId: "ListCheckouts",
       path: "/v0.1/checkouts",
       query: undefined,
       timeout: 25,
@@ -253,6 +255,7 @@ describe("generated signatures", () => {
     client.checkouts.listWithResponse(undefined, { timeout: 25 });
 
     expect(getWithResponseSpy).toHaveBeenCalledWith({
+      operationId: "ListCheckouts",
       path: "/v0.1/checkouts",
       query: undefined,
       timeout: 25,
@@ -383,5 +386,83 @@ describe("transport errors", () => {
         signal: controller.signal,
       }),
     ).rejects.toBe(cause);
+  });
+});
+
+describe("API deprecations", () => {
+  it("reports the final response once per operation until its schedule changes", async () => {
+    const handler = rs.fn(() => {
+      throw new Error("logger unavailable");
+    });
+    const client = new SumUp({ deprecationWarnings: handler });
+    const headers = new Headers({
+      Deprecation: "@1798761600",
+      "Content-Type": "application/json",
+    });
+    headers.append("Link", '</next>; rel="next"');
+    headers.append(
+      "Link",
+      '</v2>; rel="successor-version", </guide>; rel="deprecation"',
+    );
+    rs.stubGlobal(
+      "fetch",
+      rs
+        .fn()
+        .mockResolvedValueOnce(
+          new Response("", { status: 503, headers: { Deprecation: "@1" } }),
+        )
+        .mockImplementation(() => new Response("{}", { headers })),
+    );
+    await client.checkouts.get("first", { maxRetries: 1 });
+    await client.checkouts.getWithResponse("second");
+    expect(handler).toHaveBeenCalledTimes(1);
+    expect(handler).toHaveBeenCalledWith({
+      operationId: "GetCheckout",
+      deprecatedAt: new Date("2027-01-01"),
+      successorVersion: "/v2",
+      documentation: "/guide",
+    });
+    headers.set("Sunset", "Thu, 01 Jul 2027 00:00:00 GMT");
+    await client.checkouts.get("third");
+    expect(handler).toHaveBeenCalledTimes(2);
+  });
+
+  it("ignores policy links without valid dates", async () => {
+    const handler = rs.fn();
+    rs.stubGlobal(
+      "fetch",
+      rs.fn(
+        () =>
+          new Response("{}", {
+            headers: {
+              "Content-Type": "application/json",
+              Deprecation: "invalid",
+              Sunset: "123",
+              Link: '</policy>; rel="deprecation"',
+            },
+          }),
+      ),
+    );
+    await new SumUp({ deprecationWarnings: handler }).checkouts.get("first");
+    expect(handler).not.toHaveBeenCalled();
+  });
+
+  it("warns by default and supports opting out", async () => {
+    const warn = rs.spyOn(console, "warn").mockImplementation(() => {});
+    rs.stubGlobal(
+      "fetch",
+      rs.fn(
+        () =>
+          new Response("{}", {
+            headers: {
+              "Content-Type": "application/json",
+              Sunset: "Thu, 01 Jul 2027 00:00:00 GMT",
+            },
+          }),
+      ),
+    );
+    await new SumUp().checkouts.get("first");
+    await new SumUp({ deprecationWarnings: false }).checkouts.get("second");
+    expect(warn).toHaveBeenCalledTimes(1);
   });
 });

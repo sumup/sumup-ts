@@ -68,6 +68,7 @@ export class Payouts extends APIResource {
     options?: RequestOptions,
   ): Promise<FinancialPayouts> {
     return this._client.get<FinancialPayouts>({
+      operationId: "ListPayoutsV1",
       path: `/v1.0/merchants/${merchantCode}/payouts`,
       query,
       ...options,
@@ -80,6 +81,7 @@ export class Payouts extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<FinancialPayouts>> {
     return this._client.getWithResponse<FinancialPayouts>({
+      operationId: "ListPayoutsV1",
       path: `/v1.0/merchants/${merchantCode}/payouts`,
       query,
       ...options,

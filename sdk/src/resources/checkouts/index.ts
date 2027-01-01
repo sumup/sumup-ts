@@ -143,6 +143,7 @@ export class Checkouts extends APIResource {
     options?: RequestOptions,
   ): Promise<GetPaymentMethodsResponse> {
     return this._client.get<GetPaymentMethodsResponse>({
+      operationId: "GetPaymentMethods",
       path: `/v0.1/merchants/${merchantCode}/payment-methods`,
       query,
       ...options,
@@ -155,6 +156,7 @@ export class Checkouts extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<GetPaymentMethodsResponse>> {
     return this._client.getWithResponse<GetPaymentMethodsResponse>({
+      operationId: "GetPaymentMethods",
       path: `/v0.1/merchants/${merchantCode}/payment-methods`,
       query,
       ...options,
@@ -169,6 +171,7 @@ export class Checkouts extends APIResource {
     options?: RequestOptions,
   ): Promise<CheckoutSuccess[]> {
     return this._client.get<CheckoutSuccess[]>({
+      operationId: "ListCheckouts",
       path: `/v0.1/checkouts`,
       query,
       ...options,
@@ -180,6 +183,7 @@ export class Checkouts extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<CheckoutSuccess[]>> {
     return this._client.getWithResponse<CheckoutSuccess[]>({
+      operationId: "ListCheckouts",
       path: `/v0.1/checkouts`,
       query,
       ...options,
@@ -199,6 +203,7 @@ export class Checkouts extends APIResource {
     options?: RequestOptions,
   ): Promise<Checkout> {
     return this._client.post<Checkout>({
+      operationId: "CreateCheckout",
       path: `/v0.1/checkouts`,
       body,
       ...options,
@@ -210,6 +215,7 @@ export class Checkouts extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<Checkout>> {
     return this._client.postWithResponse<Checkout>({
+      operationId: "CreateCheckout",
       path: `/v0.1/checkouts`,
       body,
       ...options,
@@ -221,6 +227,7 @@ export class Checkouts extends APIResource {
    */
   get(checkoutId: string, options?: RequestOptions): Promise<CheckoutSuccess> {
     return this._client.get<CheckoutSuccess>({
+      operationId: "GetCheckout",
       path: `/v0.1/checkouts/${checkoutId}`,
       ...options,
     });
@@ -231,6 +238,7 @@ export class Checkouts extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<CheckoutSuccess>> {
     return this._client.getWithResponse<CheckoutSuccess>({
+      operationId: "GetCheckout",
       path: `/v0.1/checkouts/${checkoutId}`,
       ...options,
     });
@@ -253,6 +261,7 @@ export class Checkouts extends APIResource {
     options?: RequestOptions,
   ): Promise<ProcessCheckoutResponse | CheckoutAccepted> {
     return this._client.put<ProcessCheckoutResponse | CheckoutAccepted>({
+      operationId: "ProcessCheckout",
       path: `/v0.1/checkouts/${checkoutId}`,
       body,
       ...options,
@@ -267,6 +276,7 @@ export class Checkouts extends APIResource {
     return this._client.putWithResponse<
       ProcessCheckoutResponse | CheckoutAccepted
     >({
+      operationId: "ProcessCheckout",
       path: `/v0.1/checkouts/${checkoutId}`,
       body,
       ...options,
@@ -278,6 +288,7 @@ export class Checkouts extends APIResource {
    */
   deactivate(checkoutId: string, options?: RequestOptions): Promise<Checkout> {
     return this._client.delete<Checkout>({
+      operationId: "DeactivateCheckout",
       path: `/v0.1/checkouts/${checkoutId}`,
       ...options,
     });
@@ -288,6 +299,7 @@ export class Checkouts extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<Checkout>> {
     return this._client.deleteWithResponse<Checkout>({
+      operationId: "DeactivateCheckout",
       path: `/v0.1/checkouts/${checkoutId}`,
       ...options,
     });
@@ -304,6 +316,7 @@ export class Checkouts extends APIResource {
     options?: RequestOptions,
   ): Promise<Checkout> {
     return this._client.patch<Checkout>({
+      operationId: "UpdateCheckout",
       path: `/v0.1/checkouts/${checkoutId}`,
       body,
       ...options,
@@ -316,6 +329,7 @@ export class Checkouts extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<Checkout>> {
     return this._client.patchWithResponse<Checkout>({
+      operationId: "UpdateCheckout",
       path: `/v0.1/checkouts/${checkoutId}`,
       body,
       ...options,
@@ -337,6 +351,7 @@ export class Checkouts extends APIResource {
     options?: RequestOptions,
   ): Promise<CreateApplePaySessionResponse> {
     return this._client.put<CreateApplePaySessionResponse>({
+      operationId: "CreateApplePaySession",
       path: `/v0.2/checkouts/${checkoutId}/apple-pay-session`,
       body,
       ...options,
@@ -349,6 +364,7 @@ export class Checkouts extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<CreateApplePaySessionResponse>> {
     return this._client.putWithResponse<CreateApplePaySessionResponse>({
+      operationId: "CreateApplePaySession",
       path: `/v0.2/checkouts/${checkoutId}/apple-pay-session`,
       body,
       ...options,

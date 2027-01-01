@@ -163,6 +163,7 @@ export class Transactions extends APIResource {
     options?: RequestOptions,
   ): Promise<RefundTransactionResponse> {
     return this._client.post<RefundTransactionResponse>({
+      operationId: "RefundTransaction",
       path: `/v1.0/merchants/${merchantCode}/payments/${transactionId}/refunds`,
       body,
       ...options,
@@ -176,6 +177,7 @@ export class Transactions extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<RefundTransactionResponse>> {
     return this._client.postWithResponse<RefundTransactionResponse>({
+      operationId: "RefundTransaction",
       path: `/v1.0/merchants/${merchantCode}/payments/${transactionId}/refunds`,
       body,
       ...options,
@@ -195,6 +197,7 @@ export class Transactions extends APIResource {
     options?: RequestOptions,
   ): Promise<TransactionFull> {
     return this._client.get<TransactionFull>({
+      operationId: "GetTransactionV2.1",
       path: `/v2.1/merchants/${merchantCode}/transactions`,
       query,
       ...options,
@@ -207,6 +210,7 @@ export class Transactions extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<TransactionFull>> {
     return this._client.getWithResponse<TransactionFull>({
+      operationId: "GetTransactionV2.1",
       path: `/v2.1/merchants/${merchantCode}/transactions`,
       query,
       ...options,
@@ -224,6 +228,7 @@ export class Transactions extends APIResource {
     options?: RequestOptions,
   ): Promise<ListTransactionsV2_1Response> {
     return this._client.get<ListTransactionsV2_1Response>({
+      operationId: "ListTransactionsV2.1",
       path: `/v2.1/merchants/${merchantCode}/transactions/history`,
       query: this._transformQueryParams(query, {
         users: "users[]",
@@ -242,6 +247,7 @@ export class Transactions extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<ListTransactionsV2_1Response>> {
     return this._client.getWithResponse<ListTransactionsV2_1Response>({
+      operationId: "ListTransactionsV2.1",
       path: `/v2.1/merchants/${merchantCode}/transactions/history`,
       query: this._transformQueryParams(query, {
         users: "users[]",

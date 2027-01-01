@@ -44,6 +44,7 @@ export class Tokens extends APIResource {
     options?: RequestOptions,
   ): Promise<Token> {
     return this._client.post<Token>({
+      operationId: "CreateMerchantToken",
       path: `/v0.1/merchants/${merchantCode}/tokens`,
       body,
       ...options,
@@ -56,6 +57,7 @@ export class Tokens extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<Token>> {
     return this._client.postWithResponse<Token>({
+      operationId: "CreateMerchantToken",
       path: `/v0.1/merchants/${merchantCode}/tokens`,
       body,
       ...options,

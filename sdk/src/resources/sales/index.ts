@@ -68,6 +68,7 @@ export class Sales extends APIResource {
     options?: RequestOptions,
   ): Promise<SalePage> {
     return this._client.get<SalePage>({
+      operationId: "ListSalesV10",
       path: `/v1.0/merchants/${merchantCode}/sales`,
       query,
       ...options,
@@ -80,6 +81,7 @@ export class Sales extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<SalePage>> {
     return this._client.getWithResponse<SalePage>({
+      operationId: "ListSalesV10",
       path: `/v1.0/merchants/${merchantCode}/sales`,
       query,
       ...options,
@@ -101,6 +103,7 @@ export class Sales extends APIResource {
     options?: RequestOptions,
   ): Promise<SaleSearchResponse> {
     return this._client.post<SaleSearchResponse>({
+      operationId: "SearchSalesV10",
       path: `/v1.0/merchants/${merchantCode}/sales/search`,
       body,
       ...options,
@@ -113,6 +116,7 @@ export class Sales extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<SaleSearchResponse>> {
     return this._client.postWithResponse<SaleSearchResponse>({
+      operationId: "SearchSalesV10",
       path: `/v1.0/merchants/${merchantCode}/sales/search`,
       body,
       ...options,
@@ -129,6 +133,7 @@ export class Sales extends APIResource {
     options?: RequestOptions,
   ): Promise<Sale> {
     return this._client.get<Sale>({
+      operationId: "GetSaleV10",
       path: `/v1.0/merchants/${merchantCode}/sales/${saleId}`,
       ...options,
     });
@@ -140,6 +145,7 @@ export class Sales extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<Sale>> {
     return this._client.getWithResponse<Sale>({
+      operationId: "GetSaleV10",
       path: `/v1.0/merchants/${merchantCode}/sales/${saleId}`,
       ...options,
     });

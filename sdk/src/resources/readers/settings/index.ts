@@ -38,6 +38,7 @@ export class ReaderSettings extends APIResource {
     options?: RequestOptions,
   ): Promise<GetReaderSettingsResponse> {
     return this._client.get<GetReaderSettingsResponse>({
+      operationId: "GetReaderSettings",
       path: `/v0.1/merchants/${merchantCode}/readers/${readerId}/settings`,
       ...options,
     });
@@ -49,6 +50,7 @@ export class ReaderSettings extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<GetReaderSettingsResponse>> {
     return this._client.getWithResponse<GetReaderSettingsResponse>({
+      operationId: "GetReaderSettings",
       path: `/v0.1/merchants/${merchantCode}/readers/${readerId}/settings`,
       ...options,
     });
@@ -73,6 +75,7 @@ export class ReaderSettings extends APIResource {
     options?: RequestOptions,
   ): Promise<UpdateReaderSettingsResponse> {
     return this._client.patch<UpdateReaderSettingsResponse>({
+      operationId: "UpdateReaderSettings",
       path: `/v0.1/merchants/${merchantCode}/readers/${readerId}/settings`,
       body,
       ...options,
@@ -86,6 +89,7 @@ export class ReaderSettings extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<UpdateReaderSettingsResponse>> {
     return this._client.patchWithResponse<UpdateReaderSettingsResponse>({
+      operationId: "UpdateReaderSettings",
       path: `/v0.1/merchants/${merchantCode}/readers/${readerId}/settings`,
       body,
       ...options,

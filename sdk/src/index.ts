@@ -2,7 +2,7 @@
 
 import { HTTPClient } from "./client";
 
-export type { APIConfig } from "./client";
+export type { APIConfig, DeprecationNotice } from "./client";
 export type { RequestOptions, WithResponse } from "./core";
 export {
   APIConnectionError,

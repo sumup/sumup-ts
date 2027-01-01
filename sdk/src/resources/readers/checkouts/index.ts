@@ -38,6 +38,7 @@ export class ReaderCheckouts extends APIResource {
     options?: RequestOptions,
   ): Promise<ReaderPaymentResponse> {
     return this._client.post<ReaderPaymentResponse>({
+      operationId: "CreateGoReaderCheckout",
       path: `/v0/merchants/${merchantCode}/readers/${readerId}/go-checkout`,
       body,
       ...options,
@@ -51,6 +52,7 @@ export class ReaderCheckouts extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<ReaderPaymentResponse>> {
     return this._client.postWithResponse<ReaderPaymentResponse>({
+      operationId: "CreateGoReaderCheckout",
       path: `/v0/merchants/${merchantCode}/readers/${readerId}/go-checkout`,
       body,
       ...options,
@@ -82,6 +84,7 @@ export class ReaderCheckouts extends APIResource {
     options?: RequestOptions,
   ): Promise<CreateReaderCheckoutResponse> {
     return this._client.post<CreateReaderCheckoutResponse>({
+      operationId: "CreateReaderCheckout",
       path: `/v0.1/merchants/${merchantCode}/readers/${readerId}/checkout`,
       body,
       ...options,
@@ -95,6 +98,7 @@ export class ReaderCheckouts extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<CreateReaderCheckoutResponse>> {
     return this._client.postWithResponse<CreateReaderCheckoutResponse>({
+      operationId: "CreateReaderCheckout",
       path: `/v0.1/merchants/${merchantCode}/readers/${readerId}/checkout`,
       body,
       ...options,
@@ -124,6 +128,7 @@ export class ReaderCheckouts extends APIResource {
     options?: RequestOptions,
   ): Promise<void> {
     return this._client.post<void>({
+      operationId: "CreateReaderTerminate",
       path: `/v0.1/merchants/${merchantCode}/readers/${readerId}/terminate`,
       ...options,
     });
@@ -135,6 +140,7 @@ export class ReaderCheckouts extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<void>> {
     return this._client.postWithResponse<void>({
+      operationId: "CreateReaderTerminate",
       path: `/v0.1/merchants/${merchantCode}/readers/${readerId}/terminate`,
       ...options,
     });
@@ -151,6 +157,7 @@ export class ReaderCheckouts extends APIResource {
     options?: RequestOptions,
   ): Promise<GetReaderCheckoutResponse> {
     return this._client.get<GetReaderCheckoutResponse>({
+      operationId: "GetReaderCheckout",
       path: `/v0.1/merchants/${merchantCode}/readers/${readerId}/checkout/${checkoutId}`,
       ...options,
     });
@@ -163,6 +170,7 @@ export class ReaderCheckouts extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<GetReaderCheckoutResponse>> {
     return this._client.getWithResponse<GetReaderCheckoutResponse>({
+      operationId: "GetReaderCheckout",
       path: `/v0.1/merchants/${merchantCode}/readers/${readerId}/checkout/${checkoutId}`,
       ...options,
     });

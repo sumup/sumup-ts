@@ -62,6 +62,7 @@ export class Readers extends APIResource {
     options?: RequestOptions,
   ): Promise<ListReadersResponse> {
     return this._client.get<ListReadersResponse>({
+      operationId: "ListReaders",
       path: `/v0.1/merchants/${merchantCode}/readers`,
       ...options,
     });
@@ -72,6 +73,7 @@ export class Readers extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<ListReadersResponse>> {
     return this._client.getWithResponse<ListReadersResponse>({
+      operationId: "ListReaders",
       path: `/v0.1/merchants/${merchantCode}/readers`,
       ...options,
     });
@@ -86,6 +88,7 @@ export class Readers extends APIResource {
     options?: RequestOptions,
   ): Promise<Reader> {
     return this._client.post<Reader>({
+      operationId: "CreateReader",
       path: `/v0.1/merchants/${merchantCode}/readers`,
       body,
       ...options,
@@ -98,6 +101,7 @@ export class Readers extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<Reader>> {
     return this._client.postWithResponse<Reader>({
+      operationId: "CreateReader",
       path: `/v0.1/merchants/${merchantCode}/readers`,
       body,
       ...options,
@@ -113,6 +117,7 @@ export class Readers extends APIResource {
     options?: RequestOptions,
   ): Promise<Reader> {
     return this._client.get<Reader>({
+      operationId: "GetReader",
       path: `/v0.1/merchants/${merchantCode}/readers/${readerId}`,
       ...options,
     });
@@ -124,6 +129,7 @@ export class Readers extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<Reader>> {
     return this._client.getWithResponse<Reader>({
+      operationId: "GetReader",
       path: `/v0.1/merchants/${merchantCode}/readers/${readerId}`,
       ...options,
     });
@@ -138,6 +144,7 @@ export class Readers extends APIResource {
     options?: RequestOptions,
   ): Promise<void> {
     return this._client.delete<void>({
+      operationId: "DeleteReader",
       path: `/v0.1/merchants/${merchantCode}/readers/${readerId}`,
       ...options,
     });
@@ -149,6 +156,7 @@ export class Readers extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<void>> {
     return this._client.deleteWithResponse<void>({
+      operationId: "DeleteReader",
       path: `/v0.1/merchants/${merchantCode}/readers/${readerId}`,
       ...options,
     });
@@ -166,6 +174,7 @@ export class Readers extends APIResource {
     options?: RequestOptions,
   ): Promise<Reader> {
     return this._client.patch<Reader>({
+      operationId: "UpdateReader",
       path: `/v0.1/merchants/${merchantCode}/readers/${readerId}`,
       body,
       ...options,
@@ -179,6 +188,7 @@ export class Readers extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<Reader>> {
     return this._client.patchWithResponse<Reader>({
+      operationId: "UpdateReader",
       path: `/v0.1/merchants/${merchantCode}/readers/${readerId}`,
       body,
       ...options,
@@ -213,6 +223,7 @@ export class Readers extends APIResource {
     options?: RequestOptions,
   ): Promise<StatusResponse> {
     return this._client.get<StatusResponse>({
+      operationId: "GetReaderStatus",
       path: `/v0.1/merchants/${merchantCode}/readers/${readerId}/status`,
       ...options,
     });
@@ -224,6 +235,7 @@ export class Readers extends APIResource {
     options?: RequestOptions,
   ): Promise<WithResponse<StatusResponse>> {
     return this._client.getWithResponse<StatusResponse>({
+      operationId: "GetReaderStatus",
       path: `/v0.1/merchants/${merchantCode}/readers/${readerId}/status`,
       ...options,
     });
