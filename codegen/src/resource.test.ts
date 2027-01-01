@@ -153,3 +153,64 @@ test("allowEmptyValue adds an empty string independently of the query schema", a
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test("operation deprecation docs cover both response variants", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "sumup-resource-"));
+  const widgets = { name: "Widgets" };
+  const shared = {
+    tags: ["Widgets"],
+    responses: { "204": { description: "OK" } },
+  };
+  const spec: Document = {
+    openapi: "3.1.0",
+    info: { title: "Test", version: "1" },
+    components: {},
+    tags: [widgets],
+    paths: {
+      "/widgets": {
+        get: {
+          ...shared,
+          operationId: "getWidgets",
+          summary: "List widgets",
+          deprecated: true,
+          "x-deprecation-notice": "Old notice",
+          "x-deprecation": {
+            description: "Upgrade now.",
+            date: "2027-01-01",
+            sunset: "2027-07-01",
+            "successor-version": "/v2/widgets",
+            documentation: "https://example.com/guide",
+          },
+        },
+        post: {
+          ...shared,
+          operationId: "createWidget",
+          "x-deprecation": { documentation: "/policy" },
+        },
+        delete: {
+          ...shared,
+          operationId: "deleteWidget",
+          deprecated: true,
+          "x-deprecation-notice": "Legacy notice",
+        },
+      },
+    },
+  };
+  try {
+    await generateResource(widgets, spec, dir, resourceParents(spec));
+    const source = await readFile(
+      join(dir, "resources/widgets/index.ts"),
+      "utf8",
+    );
+    expect(source).toContain("List widgets");
+    expect(source).not.toContain("Old notice");
+    const notice =
+      "@deprecated Upgrade now. Deprecation on 2027-01-01. Sunset on 2027-07-01. Use `/v2/widgets` instead. [Documentation](https://example.com/guide)";
+    expect(source.split(notice)).toHaveLength(3);
+    expect(source).toContain("@deprecated Legacy notice");
+    expect(source).toContain("[Documentation](/policy)");
+    expect(source).not.toContain("@deprecated [Documentation](/policy)");
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
