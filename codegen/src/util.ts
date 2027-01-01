@@ -1,5 +1,6 @@
 import { Case } from "change-case-all";
 import type { OpenAPIV3_1 } from "openapi-types";
+import type { Deprecation } from "./openapi";
 
 export const bodyType = (opId: string) => `${opId}Params`;
 export const queryParamsType = (opId: string) => `${opId}QueryParams`;
@@ -70,12 +71,18 @@ export const isAnnotationOnlySchema = (
     ].includes(key),
   );
 
+type DocumentedSchema = Exclude<OpenAPIV3_1.SchemaObject, boolean> & {
+  "x-deprecation"?: Deprecation;
+};
+
 /**
  * Extracts documentation from an OpenAPI schema object.
  * Combines descriptions, schema constraints, and deprecation notices.
  */
-export const extractDoc = (schema: OpenAPIV3_1.SchemaObject): string =>
-  [
+export const extractDoc = (schema: DocumentedSchema | boolean): string => {
+  if (typeof schema === "boolean") return "";
+  const notice = schema["x-deprecation"]?.description?.trim();
+  return [
     schema.title,
     schema.description,
     [
@@ -122,12 +129,15 @@ export const extractDoc = (schema: OpenAPIV3_1.SchemaObject): string =>
       ? `${schema.externalDocs.description || "See"}: ${schema.externalDocs.url}`
       : undefined,
     schema.deprecated
-      ? `@deprecated${"x-deprecation-notice" in schema ? `: ${schema["x-deprecation-notice"]}` : ""}`
+      ? notice
+        ? `@deprecated: ${notice}`
+        : "@deprecated"
       : undefined,
     ...(schema.allOf ?? []).map((member) => extractDoc(member)),
   ]
     .filter(Boolean)
     .join("\n\n");
+};
 
 /**
  * Converts a documentation string to a JSDoc comment block

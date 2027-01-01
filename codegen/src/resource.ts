@@ -12,7 +12,12 @@ import {
   responseSchema,
 } from "./base";
 import { fileWriter } from "./io";
-import type { Document, ParameterObject, ResourceTag } from "./openapi";
+import type {
+  Document,
+  OperationObject,
+  ParameterObject,
+  ResourceTag,
+} from "./openapi";
 import { schemaNameToTypeName, schemaToTypes } from "./schema";
 import { type ResourceParents, resourceDirectory } from "./tag-hierarchy";
 import {
@@ -23,6 +28,21 @@ import {
   queryParamsType,
   responseType,
 } from "./util";
+
+function deprecationDoc(operation: OperationObject): string {
+  const details = operation["x-deprecation"];
+  const successor = details?.["successor-version"];
+  return [
+    operation.deprecated && "@deprecated",
+    details?.description?.trim(),
+    details?.date && `Deprecation on ${details.date}.`,
+    details?.sunset && `Sunset on ${details.sunset}.`,
+    successor && `Use \`${successor}\` instead.`,
+    details?.documentation && `[Documentation](${details.documentation})`,
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
 
 /**
  * Generates a resource file for a given API tag.
@@ -337,7 +357,12 @@ export class ${resourceClassName} extends APIResource {`);
     const successTypes = unique(successResponses);
     const successType = successTypes.join(" | ") || "void";
 
-    const comment = docComment(methodSpec.description || methodSpec.summary);
+    const notice = deprecationDoc(methodSpec);
+    const comment = docComment(
+      [methodSpec.description || methodSpec.summary, notice]
+        .filter(Boolean)
+        .join("\n\n"),
+    );
     if (comment) {
       writer.w(comment);
     }
@@ -386,6 +411,8 @@ export class ${resourceClassName} extends APIResource {`);
          })
       }\n`);
 
+    const noticeComment = docComment(notice);
+    if (noticeComment) writer.w(noticeComment);
     writer.w0(`${methodName}WithResponse(`);
 
     if (pathParams.length > 0) {
